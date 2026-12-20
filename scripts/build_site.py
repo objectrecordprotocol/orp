@@ -2,8 +2,8 @@
 
     python scripts/build_site.py
 
-The landing page is site/index.html. Each spec/*.md becomes /spec/<name>/, the schemas are served at
-/schemas/0.1/ (their $id URLs) and the examples at /examples/.
+The landing page is site/index.html. Each module in spec/ becomes /spec/<name>/ and each binding in spec/bindings/
+becomes /bindings/<name>/. The schemas are served at /schemas/0.1/ (their $id URLs) and the examples at /examples/.
 """
 import html
 import json
@@ -25,7 +25,17 @@ SPECS = [
     ("listings", "Listings", "Listing sources, feeds, listing profiles, actions such as ask, book and quote_request, and the index profile."),
     ("businesses", "Businesses", "Business profiles, credentials and how far each claim was checked."),
 ]
+BINDINGS = [
+    ("poppy", "Poppy binding", "A seller's door on its own domain: poppy.json, an MCP endpoint, and the buyer's approval through Poppy operations."),
+    ("ucp", "UCP binding", "Products with public prices as a UCP catalog (search and lookup). Checkout stays with the seller."),
+    ("acp", "ACP binding", "Products with public prices as an ACP product feed for search. What ACP cannot carry is listed."),
+]
 MODULE_NAMES = {"Core": "core", "Listings": "listings", "Businesses": "businesses"}
+
+# Every rendered document: key -> (source file, published folder, label, description).
+DOCS = {key: (f"spec/{key}.md", f"spec/{key}/", label, desc) for key, label, desc in SPECS}
+DOCS.update({key: (f"spec/bindings/{key}.md", f"bindings/{key}/", label, desc) for key, label, desc in BINDINGS})
+DOC_BY_SOURCE = {src: key for key, (src, *_rest) in DOCS.items()}
 
 SECTION = re.compile(r"^((?:\d+[a-z]?)(?:\.\d+)*)\.?\s")
 
@@ -42,8 +52,14 @@ def section_id(text):
 
 
 def render_markdown(name, src):
-    src = re.sub(r"\(((?:core|listings|businesses)\.md)(#[^)]*)?\)",
-                 lambda m: f"(../{m.group(1)[:-3]}/{m.group(2) or ''})", src)
+    """Links to other documents' .md files become links to their pages. Every page sits two folders deep."""
+    here = Path(DOCS[name][0]).parent
+
+    def doc_link(m):
+        target = re.sub(r"[^/]+/\.\./", "", (here / m.group(1)).as_posix())
+        key = DOC_BY_SOURCE.get(target)
+        return f"(../../{DOCS[key][1]}{m.group(2) or ''})" if key else m.group(0)
+    src = re.sub(r"\(((?:\.\./)?[\w/-]+\.md)(#[^)]*)?\)", doc_link, src)
     md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"])
     body = md.convert(src)
 
@@ -69,7 +85,7 @@ def link_refs(body, name, ids_by_spec):
     def target(spec, num):
         hid = "s" + num
         if hid in ids_by_spec[spec]:
-            return hid if spec == name else f"../{spec}/#{hid}"
+            return hid if spec == name else f"../../{DOCS[spec][1]}#{hid}"
         return None
 
     def text_part(t):
@@ -122,13 +138,13 @@ def build():
         shutil.rmtree(child) if child.is_dir() else child.unlink()
 
     rendered, ids_by_spec = {}, {}
-    for key, label, _ in SPECS:
-        src = (ROOT / "spec" / f"{key}.md").read_text(encoding="utf-8")
+    for key, (source, *_rest) in DOCS.items():
+        src = (ROOT / source).read_text(encoding="utf-8")
         body, toc, ids = render_markdown(key, src)
         rendered[key] = (src, body, toc)
         ids_by_spec[key] = ids
 
-    for key, label, desc in SPECS:
+    for key, (source, folder, label, desc) in DOCS.items():
         src, body, toc = rendered[key]
         body = badges(link_refs(body, key, ids_by_spec))
         toc_html = "".join(f'<li class="l{lvl}"><a href="#{hid}">{html.escape(text)}</a></li>' for lvl, hid, text in toc)
@@ -136,15 +152,17 @@ def build():
 <div class="doc">
   <aside class="toc"><nav aria-label="Contents"><div class="toc-h">Contents</div><ol>{toc_html}</ol></nav></aside>
   <article class="spec">
-    <div class="doc-tools"><a href="{REPO_URL}/blob/main/spec/{key}.md">Source</a><a href="{REPO_URL}/edit/main/spec/{key}.md">Propose a change</a><a href="{REPO_URL}/issues/new?title={html.escape(label)}%3A%20">Open an issue</a></div>
+    <div class="doc-tools"><a href="{REPO_URL}/blob/main/{source}">Source</a><a href="{REPO_URL}/edit/main/{source}">Propose a change</a><a href="{REPO_URL}/issues/new?title={html.escape(label)}%3A%20">Open an issue</a></div>
     {body}
   </article>
 </div>"""
-        out = OUT / "spec" / key / "index.html"
+        out = OUT / folder / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page(f"ORP {label} v0.1", desc, content, key, "../../"), encoding="utf-8")
-        shutil.copy(ROOT / "spec" / f"{key}.md", OUT / "spec" / f"{key}.md")
+        shutil.copy(ROOT / source, OUT / (folder.rstrip("/") + ".md"))
 
+    binding_rows = "".join(
+        f'<li><a href="../bindings/{key}/">{label}</a> <span>{desc}</span></li>' for key, label, desc in BINDINGS)
     cards = "".join(
         f'<a class="mod" href="{key}/"><span class="k">{key}</span><h2>{label}</h2><p>{desc}</p></a>' for key, label, desc in SPECS)
     schema_rows = "".join(
@@ -156,6 +174,9 @@ def build():
   <h1>Object Record Protocol</h1>
   <p class="sub">ORP is specified as a small Core and modules built on it. Read Core first. Each module states what is required for {VERSION}, what is planned for later versions, and what is still open.</p>
   <div class="mods">{cards}</div>
+  <h2 id="bindings">Bindings</h2>
+  <p>Bindings describe how ORP data and actions appear in other protocols (<a href="listings/#s11">Listings 11</a>). They map; they do not add meaning.</p>
+  <ul class="schemas">{binding_rows}</ul>
   <h2 id="json-schemas">JSON Schemas</h2>
   <p>JSON Schema (draft 2020-12) for the shapes that pass between services. The schemas check the rules a machine can check; the specification is normative where they differ. Validate your own files with <code>python scripts/validate.py &lt;schema&gt; &lt;file&gt;</code> from the <a href="{REPO_URL}">repository</a>.</p>
   <ul class="schemas">{schema_rows}</ul>
@@ -176,16 +197,16 @@ def build():
     content404 = f'<div class="overview"><h1>Not found</h1><p class="sub">This page does not exist. Start from the <a href="/">home page</a> or the <a href="/spec/">specification</a>.</p></div>'
     (OUT / "404.html").write_text(page("Not found", "Page not found.", content404, "", "/"), encoding="utf-8")
 
-    # The ORP extension namespace used by bindings (Listings 11) resolves to the bindings section.
+    # The ORP extension name objectrecordprotocol.org/orp (Poppy binding 3.1, UCP metadata) resolves to the bindings list.
     ns = OUT / "orp" / "index.html"
     ns.parent.mkdir()
-    ns.write_text('<!doctype html><meta charset="utf-8"><title>ORP namespace</title>'
-                  '<meta http-equiv="refresh" content="0; url=/spec/listings/#s11">'
-                  '<link rel="canonical" href="/spec/listings/#s11"><a href="/spec/listings/#s11">ORP bindings</a>\n', encoding="utf-8")
+    ns.write_text('<!doctype html><meta charset="utf-8"><title>ORP extension</title>'
+                  '<meta http-equiv="refresh" content="0; url=../spec/#bindings">'
+                  '<link rel="canonical" href="../spec/#bindings"><a href="../spec/#bindings">ORP bindings</a>\n', encoding="utf-8")
 
     shutil.copytree(ROOT / "schemas", OUT / "schemas")
     shutil.copytree(ROOT / "examples", OUT / "examples")
-    print(f"built {OUT.relative_to(ROOT)}: " + ", ".join(k for k, _, _ in SPECS))
+    print(f"built {OUT.relative_to(ROOT)}: " + ", ".join(DOCS))
 
 
 if __name__ == "__main__":

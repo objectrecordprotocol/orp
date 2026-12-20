@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://objectrecordprotocol.org/schemas/0.1/poppy-extension.schema.json",
+  "title": "ORP extension entry in poppy.json",
+  "description": "One entry of extensions[\"objectrecordprotocol.org/orp\"] in a Company's /.well-known/poppy.json. Poppy binding 3.1 (a seller's door) and 9 (an index's door).",
+  "type": "object",
+  "required": [
+    "version"
+  ],
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "manifest": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        {
+          "pattern": "/\\.well-known/orp\\.json$"
+        }
+      ]
+    },
+    "role": {
+      "const": "index"
+    },
+    "modules": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "listings",
+          "records",
+          "businesses"
+        ]
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "vehicle",
+          "boat",
+          "real_estate",
+          "product",
+          "other"
+        ]
+      }
+    },
+    "actions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "contact_seller",
+          "book",
+          "quote_request",
+          "ask",
+          "make_offer"
+        ]
+      }
+    },
+    "action_links": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "contact_seller",
+          "book",
+          "quote_request",
+          "quote_basket",
+          "ask",
+          "make_offer"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/url_template"
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "manifest"
+      ],
+      "not": {
+        "required": [
+          "role"
+        ]
+      }
+    },
+    {
+      "required": [
+        "role"
+      ],
+      "not": {
+        "required": [
+          "manifest"
+        ]
+      }
+    }
+  ]
+}

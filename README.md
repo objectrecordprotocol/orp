@@ -13,6 +13,7 @@ Draft v0.1, published for public review. Website: **[objectrecordprotocol.org](h
 | **Core and Records** | Object identity, relations, states and actions, consent, the no-oracle rule, provenance, discovery, linking, the object's record | [spec/core.md](spec/core.md) |
 | **Listings** | Listing sources, manifest, feeds, listing profiles, actions (`ask`, `book`, `quote_request`, …), the index profile, security rules for feeds | [spec/listings.md](spec/listings.md) |
 | **Businesses** | Business profiles, credentials, and how far each claim was checked | [spec/businesses.md](spec/businesses.md) |
+| **Bindings** | How ORP listings and actions appear in [Poppy](https://personalagentprotocol.org/), UCP and ACP | [poppy](spec/bindings/poppy.md), [ucp](spec/bindings/ucp.md), [acp](spec/bindings/acp.md) |
 
 Read Core first. Each section is marked **[v0.1]** (being tested in implementations), **[v0.2]** or later (written down so that v0.1 does not close it off) or **[open]** (not settled; each document ends with its open questions).
 

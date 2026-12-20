@@ -1,0 +1,18 @@
+{
+  "version": "1",
+  "manifest": "https://cars.example/.well-known/orp.json",
+  "modules": [
+    "listings"
+  ],
+  "profiles": [
+    "vehicle"
+  ],
+  "actions": [
+    "contact_seller",
+    "book"
+  ],
+  "action_links": {
+    "contact_seller": "https://doorhost.example/a/{id}?do=contact",
+    "book": "https://doorhost.example/a/{id}?do=book"
+  }
+}

@@ -9,6 +9,7 @@ First public draft: Core and Records, Listings, and Businesses.
 - JSON Schemas (draft 2020-12) in `schemas/0.1/` for manifest, feed, listing, event, event write, record read, resolve request and response, link status, public skeleton, lead, quote request and business profile.
 - Valid examples in `examples/` and negative tests in `tests/invalid/`, checked by `scripts/validate.py` in CI.
 - Website build (`scripts/build_site.py`) publishing the specification to objectrecordprotocol.org.
+- Bindings v0.1 in `spec/bindings/`: Poppy (a seller's door on its own domain, the `objectrecordprotocol.org/orp` extension entry, contact and booking approved by the buyer through Poppy operations), UCP (products as a catalog, extra fields in `metadata["objectrecordprotocol.org/orp"]`) and ACP (products as a search feed). Schema `poppy-extension`. Listings 11 links to them and describes UCP and ACP as they are bound.
 - Businesses: open question 8 on trust lists, which section 5 already referred to.
 - Core 2.1: two kinds of object, individuals (identity, state and record) and catalogue products (GTIN or SKU, state, no record), and the rule that a business is a party, not an object. Stated the same in Businesses 1.
 - Core 3.2: a GTIN names a product type and may be published; the no-publishing rule applies to identifiers of individuals.
