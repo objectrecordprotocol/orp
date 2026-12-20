@@ -512,11 +512,11 @@ Every feed, listing and answer comes from outside. A reader treats all of it as 
 
 ## 11. Bindings [v0.1, non-normative]
 
-Listings is the source description. Bindings describe how the same data and actions appear in the protocols that agent platforms use. Bindings map; they do not add meaning. Each binding is a short document of its own, versioned separately (rule 3): [Poppy](bindings/poppy.md), [UCP](bindings/ucp.md) and [ACP](bindings/acp.md). The MCP binding document is in preparation.
+Listings is the source description. Bindings describe how the same data and actions appear in the protocols that agent platforms use. Bindings map; they do not add meaning. Each binding is a short document of its own, versioned separately (rule 3): [MCP](bindings/mcp.md), [Poppy](bindings/poppy.md), [UCP](bindings/ucp.md) and [ACP](bindings/acp.md).
 
 | Binding | What it carries | Notes |
 | --- | --- | --- |
-| **MCP** | Search, listing read and actions as tools (`search`, `get_listing`, `ask`, `contact_seller`, `book`, `quote_request`) | Works today in assistants that support MCP connectors. Document in preparation |
+| **[MCP](bindings/mcp.md)** | Search, listing read, questions and actions as tools (`search`, `get_listing`, `ask_listing`, `contact_seller`, `book`; quote requests as `contact_seller` with `lines`), and `action_links` for agents that can only fetch pages | Works today in assistants that support MCP connectors. `ask_listing` answers from any listing's data; the action `ask` means the source also answers |
 | **[Poppy](bindings/poppy.md)** ([Personal Agent Protocol](https://personalagentprotocol.org/) 1.0) | The seller's door on its own domain: `/.well-known/poppy.json` lists the ORP extension `objectrecordprotocol.org/orp` and an MCP endpoint. Contact and booking need the buyer's own approval, through Poppy's `operations` extension when the agent supports it | ORP defines what an action contains, Poppy how it is called |
 | **[UCP](bindings/ucp.md)** | Products with public prices as a UCP catalog (search, lookup). What UCP has no field for travels in `metadata["objectrecordprotocol.org/orp"]` | Catalog only. Checkout stays with the seller's own commerce platform |
 | **[ACP](bindings/acp.md)** | Products with public prices as an ACP product feed, for search | Lossy: ACP has no place for record history, provenance, viewings or test drives. The binding lists what is dropped. Checkout stays with the seller |

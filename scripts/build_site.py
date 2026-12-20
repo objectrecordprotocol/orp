@@ -26,6 +26,7 @@ SPECS = [
     ("businesses", "Businesses", "Business profiles, credentials and how far each claim was checked."),
 ]
 BINDINGS = [
+    ("mcp", "MCP binding", "The tools an ORP MCP server offers (search, get_listing, ask_listing, contact_seller, book), consent, and action links."),
     ("poppy", "Poppy binding", "A seller's door on its own domain: poppy.json, an MCP endpoint, and the buyer's approval through Poppy operations."),
     ("ucp", "UCP binding", "Products with public prices as a UCP catalog (search and lookup). Checkout stays with the seller."),
     ("acp", "ACP binding", "Products with public prices as an ACP product feed for search. What ACP cannot carry is listed."),

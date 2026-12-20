@@ -95,14 +95,14 @@ The extension carries no conversation content in v0.1, so it publishes no JSON S
 ## 4. The door endpoint
 
 1. **Transport.** A remote MCP server, Streamable HTTP, MCP 2025-06-18 or later (Poppy §7). One endpoint per seller on the door host, e.g. `https://doorhost.example/door/{seller}/mcp`.
-2. **Tools.** The tools of the MCP binding (Listings 11), with the same names, inputs and outputs, scoped to the one seller:
+2. **Tools.** The tools of the [MCP binding](mcp.md), with the same names, inputs and outputs, scoped to the one seller:
    - `search`: only this seller's listings.
-   - `get_listing` and `ask`: only this seller's listings. Another seller's listing id gets the same answer as an unknown id.
+   - `get_listing` and `ask_listing`: only this seller's listings. Another seller's listing id gets the same answer as an unknown id.
    - `contact_seller` and `book`: as in Listings 6, for this seller's listings and only when the listing's `actions` include them.
    - Saved searches are left out in v0.1.
 3. **Session header.** The endpoint MUST accept `Poppy-Session` on every request (Poppy §7). It MUST verify it as Poppy §5.2–5.3 describe before it relies on any Session claim, and then MUST check `Poppy-Version` (Poppy §3.4).
    - `aud` MUST equal this seller's Company identifier (`https://{seller-domain}`). A Session made for another seller is rejected with `invalid_session`, so Sessions never work across sellers on one door host.
-   - The read tools (`search`, `get_listing`, `ask`) MAY run without a Session header or without verifying it (Poppy §5.3). This lets an MCP client that does not speak Poppy use the same endpoint.
+   - The read tools (`search`, `get_listing`, `ask_listing`) MAY run without a Session header or without verifying it (Poppy §5.3). This lets an MCP client that does not speak Poppy use the same endpoint.
    - `contact_seller` and `book` use Session claims when present: the pairwise `sub` and `iss` count one buyer once in reports and rate limits. Without a verified Session they still work under ORP's consent rule (section 5) and are rate-limited by network.
 4. **Errors.** Poppy's JSON errors (`invalid_session` 400, `version_unsupported` 400), `429` with `Retry-After` for limits, and ORP's errors for listings (Core 3.13, Listings 6.1 rule 7). Error text never reveals another seller's data.
 5. **No secrets in URLs.** Session JWTs and buyer details are never accepted from a query string (Poppy §5.6).
@@ -159,4 +159,3 @@ Everything else in sections 4, 5 and 7 applies, with the index's own Company ide
 3. **The extension's fields.** Whether feed URLs belong in the entry as well as `manifest`, and whether `actions` should be per listing only.
 4. **Seller identity.** Poppy proves only that a domain publishes the file, not who the company is (Poppy §10.3). The ORP manifest carries `publisher.business_id`, and a business profile can verify it (Businesses 3.2). Whether the door shows it is open.
 5. **Disclosure.** Poppy requires no door-side notice that a door host runs the door or that answers come from software. Whether tool results name the door host is the door host's choice today; should ORP require it?
-6. **Tool names.** The MCP binding (Listings 11) does not yet have a document of its own. Until it does, the tool names here follow Listings 11 (`ask`); implementations that use other names (`ask_listing`) should align when that binding is written.
