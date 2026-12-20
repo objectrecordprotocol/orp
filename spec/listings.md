@@ -141,14 +141,16 @@ A listing is the content of the `for_sale` state (Core 2.1). It also covers the 
 | `title` | yes | Or derivable from profile fields |
 | `state` | yes | Section 5.2 |
 | `actions` | yes | Section 6. Missing is a validation error; an empty list means read only |
-| `price` | yes | `{ "amount", "currency" }` (ISO 4217), or `price_status` other than `public` |
+| `price` | yes | `{ "amount", "currency" }` (ISO 4217), or `price_status` other than `public`. A public price of `0` is a placeholder, not a price, and is rejected |
 | `price_status` | no | `public` (default), `on_request`, `logged_in`, `wish` (silent only) |
 | `location.region` | yes | ISO 3166-2. `location.municipality` and `location.lau` (EU LAU code) recommended. Never a street address for private sellers |
 | `seller` | yes | `type` (`dealer`, `broker`, `shop`, `private`) and either `business_id` (Core 3.4) or a pseudonymous `ref` |
 | `source_url` | yes | The seller's own page for this object |
 | `updated_at` | yes | ISO 8601 |
 | `condition` | no | `new`, `used`. `condition_grade`: `excellent`, `good`, `fair`, `poor` |
-| `images` | no | URLs |
+| `images` | no | URLs, or `{ "url", "role", "alt" }` so that a source can say which image leads |
+| `attributes` | no | `[{ "name", "value" }]`: category values without a field of their own (a material, a shape), in the seller's words. Searched as text, never a filter in v0.1 |
+| `color` | no | `{ "base", "name" }`: `base` from the colour list below, what a buyer asks for; `name` the seller's own colour name |
 | `object_ref` | no | Link to the object's record (Core 3.3), when the seller has linked it |
 | `provenance` | no | Per field group, section 5.4 |
 | `ext` | no | Namespaced extensions (Core 3.12) |
@@ -172,16 +174,21 @@ A profile adds the fields buyers actually decide by. A listing is published only
 
 | Profile | Minimum | Decision fields (recommended) |
 | --- | --- | --- |
-| `vehicle` | `make`, `model`, `year`, `mileage_km`, `fuel` | `variant`, `engine`, `transmission`, `drivetrain`, `body_type`, `power_kw`, `service_history`, `owners_count`, `inspection_valid_until` |
-| `boat` | `make`, `model`, `year`, `length_m` | `boat_type`, `engine`, `engine_hours`, `hull_material`, `vat_status` |
-| `real_estate` | `property_type`, `tenure`, `living_area_m2`, and `debt_free_price` for `housing_company_share` | `rooms`, `building_year`, `renovations`, `housing_company.charges`, `energy_class` |
-| `product` | `unit`, `condition`, and `sku` for anything that can be ordered or quoted | `brand`, `gtin`, `mpn`, `pack_size`, `min_qty`, `qty_step`, category fields such as `protection_class` or `airflow_m3h` |
+| `vehicle` | `make`, `model`, `year`, and `mileage_km` and `fuel` except for light vehicles (below) | `vehicle_type`, `variant`, `engine`, `engine_cc`, `engine_hours`, `engine_stroke`, `transmission`, `drivetrain`, `body_type`, `power_kw`, `service_history`, `owners_count`, `inspection_valid_until`, `towbar`, `equipment` |
+| `boat` | `make`, `model`, `year` | `boat_type`, `length_m`, `beam_m`, `weight_kg`, `hull_material`, `engines`, `equipment`, `vat_status` |
+| `real_estate` | `property_type`, `tenure`, `living_area_m2`, and `debt_free_price` for `housing_company_share` | `rooms`, `building_year`, `renovations`, `renovations_statement`, `housing_company.charges`, `energy_class` |
+| `product` | `unit`, `condition`, and `sku` for anything that can be ordered or quoted | `brand`, `gtin`, `mpn`, `pack_size`, `min_qty`, `qty_step`, `size`, `colors`, `compatible_with`, `spare_part_of`, category fields such as `protection_class` or `airflow_m3h` |
 
 Value lists:
 
 - `fuel`: `petrol`, `diesel`, `petrol_mhev`, `diesel_mhev`, `hybrid`, `plugin_hybrid`, `electric`, `other`. Mild hybrids have their own values because a mild hybrid diesel listed as `hybrid` breaks diesel searches.
 - `unit`: `piece`, `pack`, `m2`, `m`, `lot`, `roll`. `pack_size` is required when `unit` is `pack`.
-- `service_history`: `full`, `partial`, `none`. Absent means unknown.
+- `service_history`: `full`, `stated`, `partial`, `none`. `stated` means the seller says a service book exists, but its completeness is unknown. Absent means unknown.
+- `vehicle_type`: `car` (the default when absent), `van`, `motorcycle`, `scooter`, `moped`, `atv`, `snowmobile`, `motorhome`, `caravan`, `other`. **Light vehicles** (`motorcycle`, `scooter`, `moped`, `atv`, `snowmobile`, `caravan`) have no `mileage_km` and `fuel` minimum: dealers often leave them out, and off-road vehicles are sold by `engine_hours`. `engine_stroke` is `2` or `4`.
+- `drivetrain`: `fwd`, `rwd`, `awd`.
+- `boat_type`: `motorboat`, `sailboat`, `rowboat`, `rib`, `pwc`, `other`. `hull_material`: `grp`, `aluminium`, `wood`, `other`. `engines` is a list (twin outboards are common), each `{ "make", "model", "mount", "power_kw", "power_hp", "fuel", "year", "hours", "stroke" }`, `mount` one of `outboard`, `inboard`, `sterndrive`.
+- Colour `base`: `black`, `white`, `grey`, `silver`, `blue`, `red`, `green`, `yellow`, `orange`, `brown`, `beige`, `pink`, `purple`, `gold`, `multi`. A product sold in several colours lists them in `colors`.
+- `equipment`: the seller's own names for equipment ("service book", "towbar"), searched as text and asked about, never a filter in v0.1.
 
 **Real estate** follows existing standards rather than inventing new ones: field names after the RESO Data Dictionary where a RESO field exists (mapped, not certified), energy classes with a mandatory scheme (`EU:EPBD-2024` or a national pre-recast scale), renovation and housing company codes from national registers with their scheme (`source_code`). The structure, rules and example are in Appendix A.
 
@@ -545,7 +552,7 @@ Only the minimum for one's own role is required. Everything else is optional, an
 2. **Agent identity for actions.** A key per caller issued by each source does not scale to many agents. Options: a signed agent identity in the style of Poppy sessions, OAuth client credentials, or calls through an index the source trusts. Needed before open endpoints are recommended.
 3. **Checkout.** Should Listings ever define checkout, or always delegate to UCP and ACP? Proposed: delegate.
 4. **Search endpoint parameters.** Are flat query parameters (`price_max`) enough, or is a JSON filter in one parameter needed for `in` and `near`?
-5. **Boat profile.** Confirm the minimum against existing boat dealer and broker data formats.
+5. **Boat profile.** The minimum is `make`, `model` and `year`; `length_m` is a decision field. Confirm against further boat dealer and broker data formats.
 6. **Real estate minimum.** Confirm with broker systems and record keepers.
 7. **Booking.** Is `preferred_times` enough, or do sources need slot discovery (`GET` available times) in v0.2?
 8. **Signed manifests.** Key publication and rotation follow Core. Timing: v0.2.
@@ -582,6 +589,7 @@ Core fields:
 | `debt_free_price` | `amount` + `currency` |
 | `housing_company` | `{ "name", "business_id", "loan_share", "charges": { "maintenance_monthly", "financing_monthly" } }` |
 | `renovations[]` | `{ "type", "source_code", "year", "status" }`. `type`: `pipes`, `roof`, `facade`, `windows`, `balconies`, `electrical`, `elevator`, `drainage`, `other`. `status`: `done`, `decided`, `planned` |
+| `renovations_statement` | `{ "done", "planned", "planned_years", "as_of", "basis" }`: what the `renovations` list does not say. `done` and `planned` are `none` or `listed`; `basis` is `maintenance_needs_assessment`, `register` or `seller`; `as_of` is required. "No renovations planned" is a statement with its date and basis, never a missing field (5.4 rule 3) |
 | `energy_class` | `{ "value", "scheme" }` |
 
 When the listing is linked to an object record (`object_ref`), events from the record are shown beside the listing's own fields, never over them (Core 4.8).

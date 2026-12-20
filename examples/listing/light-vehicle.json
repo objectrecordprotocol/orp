@@ -1,0 +1,50 @@
+{
+  "id": "M-118",
+  "category": "vehicle",
+  "title": "Example Trail 450 enduro",
+  "make": "Example",
+  "model": "Trail 450",
+  "year": 2022,
+  "condition": "used",
+  "condition_grade": "good",
+  "price": {
+    "amount": 8900,
+    "currency": "EUR"
+  },
+  "state": "for_sale",
+  "actions": [
+    "open",
+    "contact_seller",
+    "book"
+  ],
+  "location": {
+    "region": "FI-11",
+    "municipality": "Tampere",
+    "lau": "837"
+  },
+  "seller": {
+    "type": "dealer",
+    "name": "Example Cars Ltd",
+    "business_id": {
+      "scheme": "FI:YTUNNUS",
+      "value": "1234567-8"
+    }
+  },
+  "source_url": "https://cars.example/used/M-118",
+  "images": [
+    {
+      "url": "https://cars.example/img/M-118-1.jpg",
+      "role": "main",
+      "alt": "Example Trail 450, left side"
+    }
+  ],
+  "updated_at": "2026-12-08T09:00:00+02:00",
+  "vehicle_type": "motorcycle",
+  "engine_cc": 449,
+  "engine_hours": 86,
+  "engine_stroke": 4,
+  "color": {
+    "base": "orange",
+    "name": "Racing orange"
+  }
+}

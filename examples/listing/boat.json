@@ -7,9 +7,7 @@
   "year": 2019,
   "length_m": 10.5,
   "boat_type": "sailboat",
-  "hull_material": "fiberglass",
-  "engine": "inboard diesel 22 kW",
-  "engine_hours": 410,
+  "hull_material": "grp",
   "vat_status": "paid",
   "condition": "used",
   "condition_grade": "good",
@@ -35,5 +33,14 @@
     }
   },
   "source_url": "https://boats.example/listings/AB123",
-  "updated_at": "2026-12-08T09:00:00+02:00"
+  "updated_at": "2026-12-08T09:00:00+02:00",
+  "engines": [
+    {
+      "make": "Example Marine",
+      "mount": "inboard",
+      "power_kw": 22,
+      "fuel": "diesel",
+      "hours": 410
+    }
+  ]
 }

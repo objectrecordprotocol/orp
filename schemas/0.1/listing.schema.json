@@ -4,85 +4,308 @@
   "title": "ORP listing",
   "description": "A listing in a feed, Listings 5. Checks the common minimum (5.1), the state and action rules (5.2, Core 3.6), the silent privacy rules (Core 3.6, Listings 9), text limits (10.1) and each profile's minimum (5.3). Profile fields sit at the top level of the listing.",
   "type": "object",
-  "required": ["id", "category", "title", "actions", "location", "seller", "source_url", "updated_at"],
+  "required": [
+    "id",
+    "category",
+    "title",
+    "actions",
+    "location",
+    "seller",
+    "source_url",
+    "updated_at"
+  ],
   "anyOf": [
-    { "required": ["state"] },
-    { "required": ["status"], "description": "v0.1 readers accept status as an alias of state, Listings 5.2." }
+    {
+      "required": [
+        "state"
+      ]
+    },
+    {
+      "required": [
+        "status"
+      ],
+      "description": "v0.1 readers accept status as an alias of state, Listings 5.2."
+    }
   ],
   "properties": {
-    "id": { "type": "string", "minLength": 1 },
-    "category": { "enum": ["vehicle", "boat", "real_estate", "product", "other"] },
-    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "vehicle",
+        "boat",
+        "real_estate",
+        "product",
+        "other"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
     "description": {
       "description": "Plain text, Listings 10.1 rule 2. May be marked as seller content (10.2 rule 2).",
       "oneOf": [
-        { "type": "string", "maxLength": 5000 },
+        {
+          "type": "string",
+          "maxLength": 5000
+        },
         {
           "type": "object",
-          "required": ["text"],
-          "properties": { "text": { "type": "string", "maxLength": 5000 }, "source": { "const": "seller" } }
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 5000
+            },
+            "source": {
+              "const": "seller"
+            }
+          }
         }
       ]
     },
-    "state": { "$ref": "#/$defs/listing_state" },
-    "status": { "$ref": "#/$defs/listing_state" },
-    "actions": { "$ref": "common.schema.json#/$defs/actions" },
-    "available_from": { "$ref": "common.schema.json#/$defs/date" },
-    "price": { "$ref": "common.schema.json#/$defs/money" },
-    "price_status": { "enum": ["public", "on_request", "logged_in", "wish"], "default": "public" },
+    "state": {
+      "$ref": "#/$defs/listing_state"
+    },
+    "status": {
+      "$ref": "#/$defs/listing_state"
+    },
+    "actions": {
+      "$ref": "common.schema.json#/$defs/actions"
+    },
+    "available_from": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "price": {
+      "$ref": "common.schema.json#/$defs/money"
+    },
+    "price_status": {
+      "enum": [
+        "public",
+        "on_request",
+        "logged_in",
+        "wish"
+      ],
+      "default": "public"
+    },
     "location": {
       "type": "object",
-      "required": ["region"],
+      "required": [
+        "region"
+      ],
       "properties": {
-        "region": { "type": "string", "pattern": "^[A-Z]{2}-[A-Z0-9]{1,3}$", "description": "ISO 3166-2." },
-        "municipality": { "type": "string" },
-        "lau": { "type": "string" },
-        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
-        "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+        "region": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}-[A-Z0-9]{1,3}$",
+          "description": "ISO 3166-2."
+        },
+        "municipality": {
+          "type": "string"
+        },
+        "lau": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
       }
     },
     "seller": {
       "type": "object",
-      "required": ["type"],
+      "required": [
+        "type"
+      ],
       "oneOf": [
-        { "required": ["business_id"] },
-        { "required": ["ref"], "not": { "required": ["business_id"] } }
+        {
+          "anyOf": [
+            {
+              "required": [
+                "business_id"
+              ]
+            },
+            {
+              "required": [
+                "business_ids"
+              ]
+            }
+          ]
+        },
+        {
+          "required": [
+            "ref"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "business_id"
+                ]
+              },
+              {
+                "required": [
+                  "business_ids"
+                ]
+              }
+            ]
+          }
+        }
       ],
       "properties": {
-        "type": { "enum": ["dealer", "broker", "shop", "private"] },
-        "name": { "type": "string" },
-        "business_id": { "$ref": "common.schema.json#/$defs/business_id" },
-        "ref": { "type": "string" },
+        "type": {
+          "enum": [
+            "dealer",
+            "broker",
+            "shop",
+            "private"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "business_id": {
+          "$ref": "common.schema.json#/$defs/business_id"
+        },
+        "ref": {
+          "type": "string"
+        },
         "business_ref": {
           "description": "Businesses 8 rule 1.",
           "type": "object",
-          "required": ["business_keeper", "ref"],
-          "properties": { "business_keeper": { "$ref": "common.schema.json#/$defs/domain" }, "ref": { "type": "string" } }
+          "required": [
+            "business_keeper",
+            "ref"
+          ],
+          "properties": {
+            "business_keeper": {
+              "$ref": "common.schema.json#/$defs/domain"
+            },
+            "ref": {
+              "type": "string"
+            }
+          }
+        },
+        "business_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/business_id"
+          }
         }
       },
-      "if": { "properties": { "type": { "const": "private" } } },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "private"
+          }
+        }
+      },
       "then": {
         "description": "Private sellers are pseudonymous, Listings 9 rule 1.",
-        "properties": { "name": false, "email": false, "phone": false, "address": false, "business_id": false }
+        "properties": {
+          "name": false,
+          "email": false,
+          "phone": false,
+          "address": false,
+          "business_id": false
+        }
       }
     },
-    "source_url": { "$ref": "common.schema.json#/$defs/url" },
-    "updated_at": { "$ref": "common.schema.json#/$defs/datetime" },
-    "condition": { "enum": ["new", "used"] },
-    "condition_grade": { "enum": ["excellent", "good", "fair", "poor"] },
-    "images": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/url" } },
-    "object_ref": { "$ref": "common.schema.json#/$defs/object_ref" },
+    "source_url": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "updated_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    },
+    "condition": {
+      "enum": [
+        "new",
+        "used"
+      ]
+    },
+    "condition_grade": {
+      "enum": [
+        "excellent",
+        "good",
+        "fair",
+        "poor"
+      ]
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "common.schema.json#/$defs/url"
+          },
+          {
+            "type": "object",
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "$ref": "common.schema.json#/$defs/url"
+              },
+              "role": {
+                "type": "string"
+              },
+              "alt": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "object_ref": {
+      "$ref": "common.schema.json#/$defs/object_ref"
+    },
     "enrichment": {
       "description": "Core 4.5.",
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["source", "link_id", "method", "fields"],
+        "required": [
+          "source",
+          "link_id",
+          "method",
+          "fields"
+        ],
         "properties": {
-          "source": { "$ref": "common.schema.json#/$defs/domain" },
-          "link_id": { "type": "string" },
-          "method": { "enum": ["owner_confirmed", "id_match", "hint_match"] },
-          "fields": { "type": "array", "items": { "type": "string" } }
+          "source": {
+            "$ref": "common.schema.json#/$defs/domain"
+          },
+          "link_id": {
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "owner_confirmed",
+              "id_match",
+              "hint_match"
+            ]
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         }
       }
     },
@@ -91,80 +314,349 @@
       "type": "object",
       "additionalProperties": {
         "type": "object",
-        "required": ["reliability"],
+        "required": [
+          "reliability"
+        ],
         "properties": {
-          "reliability": { "$ref": "common.schema.json#/$defs/reliability" },
-          "attested_by": { "$ref": "common.schema.json#/$defs/attested_by" },
-          "by": { "type": "string" }
+          "reliability": {
+            "$ref": "common.schema.json#/$defs/reliability"
+          },
+          "attested_by": {
+            "$ref": "common.schema.json#/$defs/attested_by"
+          },
+          "by": {
+            "type": "string"
+          }
         },
-        "if": { "properties": { "reliability": { "const": "derived" } } },
-        "then": { "required": ["by"], "description": "A converter that extracts fields names itself, Listings 5.4 rule 2." }
+        "if": {
+          "properties": {
+            "reliability": {
+              "const": "derived"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "by"
+          ],
+          "description": "A converter that extracts fields names itself, Listings 5.4 rule 2."
+        }
       }
     },
     "object_id": false,
     "object_ids": false,
-    "ext": { "type": "object", "propertyNames": { "$ref": "common.schema.json#/$defs/namespaced_type" } }
+    "ext": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/namespaced_type"
+      }
+    },
+    "attributes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "color": {
+      "$ref": "#/$defs/color"
+    }
   },
   "allOf": [
-    { "$ref": "#/$defs/price_rule" },
-    { "$ref": "#/$defs/state_rules" },
-    { "$ref": "#/$defs/profiles" }
+    {
+      "$ref": "#/$defs/price_rule"
+    },
+    {
+      "$ref": "#/$defs/state_rules"
+    },
+    {
+      "$ref": "#/$defs/profiles"
+    }
   ],
   "$defs": {
-    "listing_state": { "enum": ["for_sale", "coming_soon", "reserved", "silent"] },
+    "listing_state": {
+      "enum": [
+        "for_sale",
+        "coming_soon",
+        "reserved",
+        "silent"
+      ]
+    },
     "price_rule": {
-      "description": "price is required unless price_status says otherwise, Listings 5.1.",
+      "description": "price is required unless price_status says otherwise, and a public price of 0 is a placeholder (Listings 5.1).",
       "if": {
         "anyOf": [
-          { "not": { "required": ["price_status"] } },
-          { "properties": { "price_status": { "const": "public" } }, "required": ["price_status"] }
+          {
+            "not": {
+              "required": [
+                "price_status"
+              ]
+            }
+          },
+          {
+            "properties": {
+              "price_status": {
+                "const": "public"
+              }
+            },
+            "required": [
+              "price_status"
+            ]
+          }
         ]
       },
-      "then": { "required": ["price"] }
+      "then": {
+        "required": [
+          "price"
+        ],
+        "properties": {
+          "price": {
+            "properties": {
+              "amount": {
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      }
     },
     "state_rules": {
       "allOf": [
         {
-          "if": { "anyOf": [ { "properties": { "state": { "const": "for_sale" } }, "required": ["state"] }, { "properties": { "status": { "const": "for_sale" } }, "required": ["status"], "not": { "required": ["state"] } } ] },
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "state": {
+                    "const": "for_sale"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "properties": {
+                  "status": {
+                    "const": "for_sale"
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "not": {
+                  "required": [
+                    "state"
+                  ]
+                }
+              }
+            ]
+          },
           "then": {
             "properties": {
-              "actions": { "contains": { "const": "open" }, "items": { "enum": ["open", "contact_seller", "ask", "book", "make_offer", "quote_request", "checkout"] } },
-              "price_status": { "not": { "const": "wish" } }
+              "actions": {
+                "contains": {
+                  "const": "open"
+                },
+                "items": {
+                  "enum": [
+                    "open",
+                    "contact_seller",
+                    "ask",
+                    "book",
+                    "make_offer",
+                    "quote_request",
+                    "checkout"
+                  ]
+                }
+              },
+              "price_status": {
+                "not": {
+                  "const": "wish"
+                }
+              }
             }
           }
         },
         {
-          "if": { "anyOf": [ { "properties": { "state": { "const": "coming_soon" } }, "required": ["state"] }, { "properties": { "status": { "const": "coming_soon" } }, "required": ["status"], "not": { "required": ["state"] } } ] },
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "state": {
+                    "const": "coming_soon"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "properties": {
+                  "status": {
+                    "const": "coming_soon"
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "not": {
+                  "required": [
+                    "state"
+                  ]
+                }
+              }
+            ]
+          },
           "then": {
-            "required": ["available_from"],
+            "required": [
+              "available_from"
+            ],
             "properties": {
-              "actions": { "items": { "enum": ["open", "contact_seller", "ask"] } },
-              "price_status": { "not": { "const": "wish" } }
+              "actions": {
+                "items": {
+                  "enum": [
+                    "open",
+                    "contact_seller",
+                    "ask"
+                  ]
+                }
+              },
+              "price_status": {
+                "not": {
+                  "const": "wish"
+                }
+              }
             }
           }
         },
         {
-          "if": { "anyOf": [ { "properties": { "state": { "const": "reserved" } }, "required": ["state"] }, { "properties": { "status": { "const": "reserved" } }, "required": ["status"], "not": { "required": ["state"] } } ] },
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "state": {
+                    "const": "reserved"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "properties": {
+                  "status": {
+                    "const": "reserved"
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "not": {
+                  "required": [
+                    "state"
+                  ]
+                }
+              }
+            ]
+          },
           "then": {
             "properties": {
-              "actions": { "items": { "enum": ["open", "ask"] } },
-              "price_status": { "not": { "const": "wish" } }
+              "actions": {
+                "items": {
+                  "enum": [
+                    "open",
+                    "ask"
+                  ]
+                }
+              },
+              "price_status": {
+                "not": {
+                  "const": "wish"
+                }
+              }
             }
           }
         },
         {
-          "if": { "anyOf": [ { "properties": { "state": { "const": "silent" } }, "required": ["state"] }, { "properties": { "status": { "const": "silent" } }, "required": ["status"], "not": { "required": ["state"] } } ] },
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "state": {
+                    "const": "silent"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "properties": {
+                  "status": {
+                    "const": "silent"
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "not": {
+                  "required": [
+                    "state"
+                  ]
+                }
+              }
+            ]
+          },
           "then": {
             "description": "Silent listings are pseudonymous: no seller identity, no object_ref, price is a wish, location to municipality at most. Core 3.6, Listings 9 rule 2.",
-            "required": ["price_status"],
+            "required": [
+              "price_status"
+            ],
             "properties": {
-              "actions": { "items": { "const": "contact_seller" } },
-              "price_status": { "const": "wish" },
+              "actions": {
+                "items": {
+                  "const": "contact_seller"
+                }
+              },
+              "price_status": {
+                "const": "wish"
+              },
               "object_ref": false,
               "enrichment": false,
-              "seller": { "required": ["ref"], "properties": { "name": false, "business_id": false, "business_ref": false } },
-              "location": { "properties": { "lat": false, "lon": false, "postal_code": false, "address": false } },
-              "registration_number": false
+              "seller": {
+                "required": [
+                  "ref"
+                ],
+                "properties": {
+                  "name": false,
+                  "business_id": false,
+                  "business_ref": false,
+                  "business_ids": false
+                }
+              },
+              "location": {
+                "properties": {
+                  "lat": false,
+                  "lon": false,
+                  "postal_code": false,
+                  "address": false,
+                  "street_address": false
+                }
+              },
+              "registration_number": false,
+              "vin": false
             }
           }
         }
@@ -173,58 +665,331 @@
     "profiles": {
       "allOf": [
         {
-          "if": { "properties": { "category": { "const": "vehicle" } } },
-          "then": {
-            "required": ["make", "model", "year", "mileage_km", "fuel"],
+          "if": {
             "properties": {
-              "make": { "type": "string" },
-              "model": { "type": "string" },
-              "year": { "type": "integer", "minimum": 1880, "maximum": 2100 },
-              "mileage_km": { "type": "number", "minimum": 0 },
-              "fuel": { "enum": ["petrol", "diesel", "petrol_mhev", "diesel_mhev", "hybrid", "plugin_hybrid", "electric", "other"] },
-              "power_kw": { "type": "number", "minimum": 0 },
-              "owners_count": { "type": "integer", "minimum": 0 },
-              "service_history": { "enum": ["full", "partial", "none"] },
-              "inspection_valid_until": { "$ref": "common.schema.json#/$defs/date" }
+              "category": {
+                "const": "vehicle"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "make",
+              "model",
+              "year"
+            ],
+            "properties": {
+              "make": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "year": {
+                "type": "integer",
+                "minimum": 1880,
+                "maximum": 2100
+              },
+              "mileage_km": {
+                "type": "number",
+                "minimum": 0
+              },
+              "fuel": {
+                "enum": [
+                  "petrol",
+                  "diesel",
+                  "petrol_mhev",
+                  "diesel_mhev",
+                  "hybrid",
+                  "plugin_hybrid",
+                  "electric",
+                  "other"
+                ]
+              },
+              "power_kw": {
+                "type": "number",
+                "minimum": 0
+              },
+              "owners_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "service_history": {
+                "enum": [
+                  "full",
+                  "stated",
+                  "partial",
+                  "none"
+                ]
+              },
+              "inspection_valid_until": {
+                "$ref": "common.schema.json#/$defs/date"
+              },
+              "vehicle_type": {
+                "enum": [
+                  "car",
+                  "van",
+                  "motorcycle",
+                  "scooter",
+                  "moped",
+                  "atv",
+                  "snowmobile",
+                  "motorhome",
+                  "caravan",
+                  "other"
+                ]
+              },
+              "drivetrain": {
+                "enum": [
+                  "fwd",
+                  "rwd",
+                  "awd"
+                ]
+              },
+              "engine_cc": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "engine_hours": {
+                "type": "number",
+                "minimum": 0
+              },
+              "engine_stroke": {
+                "enum": [
+                  2,
+                  4
+                ]
+              },
+              "towbar": {
+                "type": "boolean"
+              },
+              "equipment": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "if": {
+              "properties": {
+                "vehicle_type": {
+                  "enum": [
+                    "motorcycle",
+                    "scooter",
+                    "moped",
+                    "atv",
+                    "snowmobile",
+                    "caravan"
+                  ]
+                }
+              },
+              "required": [
+                "vehicle_type"
+              ]
+            },
+            "else": {
+              "required": [
+                "mileage_km",
+                "fuel"
+              ]
             }
           }
         },
         {
-          "if": { "properties": { "category": { "const": "boat" } } },
-          "then": {
-            "required": ["make", "model", "year", "length_m"],
+          "if": {
             "properties": {
-              "make": { "type": "string" },
-              "model": { "type": "string" },
-              "year": { "type": "integer", "minimum": 1800, "maximum": 2100 },
-              "length_m": { "type": "number", "exclusiveMinimum": 0 },
-              "engine_hours": { "type": "number", "minimum": 0 }
+              "category": {
+                "const": "boat"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "make",
+              "model",
+              "year"
+            ],
+            "properties": {
+              "make": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "year": {
+                "type": "integer",
+                "minimum": 1800,
+                "maximum": 2100
+              },
+              "length_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "engine_hours": {
+                "type": "number",
+                "minimum": 0
+              },
+              "boat_type": {
+                "enum": [
+                  "motorboat",
+                  "sailboat",
+                  "rowboat",
+                  "rib",
+                  "pwc",
+                  "other"
+                ]
+              },
+              "hull_material": {
+                "enum": [
+                  "grp",
+                  "aluminium",
+                  "wood",
+                  "other"
+                ]
+              },
+              "beam_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "weight_kg": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "equipment": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "engines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "make": {
+                      "type": "string"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "mount": {
+                      "enum": [
+                        "outboard",
+                        "inboard",
+                        "sterndrive"
+                      ]
+                    },
+                    "power_hp": {
+                      "type": "number"
+                    },
+                    "power_kw": {
+                      "type": "number"
+                    },
+                    "fuel": {
+                      "enum": [
+                        "petrol",
+                        "diesel",
+                        "petrol_mhev",
+                        "diesel_mhev",
+                        "hybrid",
+                        "plugin_hybrid",
+                        "electric",
+                        "other"
+                      ]
+                    },
+                    "year": {
+                      "type": "integer"
+                    },
+                    "hours": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "stroke": {
+                      "enum": [
+                        2,
+                        4
+                      ]
+                    }
+                  }
+                }
+              }
             }
           }
         },
         {
-          "if": { "properties": { "category": { "const": "real_estate" } } },
-          "then": {
-            "required": ["property_type", "tenure", "living_area_m2"],
+          "if": {
             "properties": {
-              "property_type": { "enum": ["apartment", "row_house", "semi_detached", "house", "cottage", "plot", "commercial"] },
-              "tenure": { "enum": ["housing_company_share", "freehold", "leasehold_plot", "right_of_occupancy"] },
-              "living_area_m2": { "type": "number", "minimum": 0 },
-              "rooms": { "type": "number", "minimum": 0 },
-              "floor": { "type": "number" },
-              "building_year": { "type": "integer", "minimum": 1000, "maximum": 2100 },
-              "debt_free_price": { "$ref": "common.schema.json#/$defs/money" },
+              "category": {
+                "const": "real_estate"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "property_type",
+              "tenure",
+              "living_area_m2"
+            ],
+            "properties": {
+              "property_type": {
+                "enum": [
+                  "apartment",
+                  "row_house",
+                  "semi_detached",
+                  "house",
+                  "cottage",
+                  "plot",
+                  "commercial"
+                ]
+              },
+              "tenure": {
+                "enum": [
+                  "housing_company_share",
+                  "freehold",
+                  "leasehold_plot",
+                  "right_of_occupancy"
+                ]
+              },
+              "living_area_m2": {
+                "type": "number",
+                "minimum": 0
+              },
+              "rooms": {
+                "type": "number",
+                "minimum": 0
+              },
+              "floor": {
+                "type": "number"
+              },
+              "building_year": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 2100
+              },
+              "debt_free_price": {
+                "$ref": "common.schema.json#/$defs/money"
+              },
               "housing_company": {
                 "type": "object",
                 "properties": {
-                  "name": { "type": "string" },
-                  "business_id": { "$ref": "common.schema.json#/$defs/business_id" },
-                  "loan_share": { "$ref": "common.schema.json#/$defs/money" },
+                  "name": {
+                    "type": "string"
+                  },
+                  "business_id": {
+                    "$ref": "common.schema.json#/$defs/business_id"
+                  },
+                  "loan_share": {
+                    "$ref": "common.schema.json#/$defs/money"
+                  },
                   "charges": {
                     "type": "object",
                     "properties": {
-                      "maintenance_monthly": { "$ref": "common.schema.json#/$defs/money" },
-                      "financing_monthly": { "$ref": "common.schema.json#/$defs/money" }
+                      "maintenance_monthly": {
+                        "$ref": "common.schema.json#/$defs/money"
+                      },
+                      "financing_monthly": {
+                        "$ref": "common.schema.json#/$defs/money"
+                      }
                     }
                   }
                 }
@@ -233,50 +998,263 @@
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "required": ["type", "status"],
+                  "required": [
+                    "type",
+                    "status"
+                  ],
                   "properties": {
-                    "type": { "enum": ["pipes", "roof", "facade", "windows", "balconies", "electrical", "elevator", "drainage", "other"] },
-                    "source_code": { "$ref": "common.schema.json#/$defs/source_code" },
-                    "year": { "type": "integer" },
-                    "status": { "enum": ["done", "decided", "planned"] }
+                    "type": {
+                      "enum": [
+                        "pipes",
+                        "roof",
+                        "facade",
+                        "windows",
+                        "balconies",
+                        "electrical",
+                        "elevator",
+                        "drainage",
+                        "other"
+                      ]
+                    },
+                    "source_code": {
+                      "$ref": "common.schema.json#/$defs/source_code"
+                    },
+                    "year": {
+                      "type": "integer"
+                    },
+                    "status": {
+                      "enum": [
+                        "done",
+                        "decided",
+                        "planned"
+                      ]
+                    }
                   }
                 }
               },
               "energy_class": {
                 "description": "Always with its scheme, Listings Appendix A.",
                 "type": "object",
-                "required": ["value", "scheme"],
-                "properties": { "value": { "type": "string" }, "scheme": { "type": "string" } }
+                "required": [
+                  "value",
+                  "scheme"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "scheme": {
+                    "type": "string"
+                  }
+                }
+              },
+              "renovations_statement": {
+                "type": "object",
+                "required": [
+                  "as_of",
+                  "basis"
+                ],
+                "properties": {
+                  "done": {
+                    "enum": [
+                      "none",
+                      "listed"
+                    ]
+                  },
+                  "planned": {
+                    "enum": [
+                      "none",
+                      "listed"
+                    ]
+                  },
+                  "planned_years": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                  },
+                  "as_of": {
+                    "$ref": "common.schema.json#/$defs/date"
+                  },
+                  "basis": {
+                    "enum": [
+                      "maintenance_needs_assessment",
+                      "register",
+                      "seller"
+                    ]
+                  }
+                }
               }
             },
-            "if": { "properties": { "tenure": { "const": "housing_company_share" } } },
-            "then": { "required": ["debt_free_price"] }
+            "if": {
+              "properties": {
+                "tenure": {
+                  "const": "housing_company_share"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "debt_free_price"
+              ]
+            }
           }
         },
         {
-          "if": { "properties": { "category": { "const": "product" } } },
-          "then": {
-            "required": ["unit", "condition"],
+          "if": {
             "properties": {
-              "unit": { "enum": ["piece", "pack", "m2", "m", "lot", "roll"] },
-              "sku": { "type": "string", "minLength": 1 },
-              "gtin": { "type": "string", "pattern": "^[0-9]{8,14}$" },
-              "pack_size": { "type": "number", "exclusiveMinimum": 0 },
-              "min_qty": { "type": "number", "exclusiveMinimum": 0 },
-              "qty_step": { "type": "number", "exclusiveMinimum": 0 },
-              "quote_available": { "type": "boolean" }
+              "category": {
+                "const": "product"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "unit",
+              "condition"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "piece",
+                  "pack",
+                  "m2",
+                  "m",
+                  "lot",
+                  "roll"
+                ]
+              },
+              "sku": {
+                "type": "string",
+                "minLength": 1
+              },
+              "gtin": {
+                "type": "string",
+                "pattern": "^[0-9]{8,14}$"
+              },
+              "pack_size": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "min_qty": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "qty_step": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "quote_available": {
+                "type": "boolean"
+              },
+              "colors": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "black",
+                    "white",
+                    "grey",
+                    "silver",
+                    "blue",
+                    "red",
+                    "green",
+                    "yellow",
+                    "orange",
+                    "brown",
+                    "beige",
+                    "pink",
+                    "purple",
+                    "gold",
+                    "multi"
+                  ]
+                }
+              },
+              "compatible_with": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "spare_part_of": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "size": {
+                "type": "string"
+              },
+              "mpn": {
+                "type": "string"
+              }
             },
             "allOf": [
-              { "if": { "properties": { "unit": { "const": "pack" } } }, "then": { "required": ["pack_size"] } },
+              {
+                "if": {
+                  "properties": {
+                    "unit": {
+                      "const": "pack"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "pack_size"
+                  ]
+                }
+              },
               {
                 "description": "Anything that can be ordered or quoted has a sku, Listings 5.3.",
-                "if": { "properties": { "actions": { "contains": { "enum": ["quote_request", "checkout"] } } } },
-                "then": { "required": ["sku"] }
+                "if": {
+                  "properties": {
+                    "actions": {
+                      "contains": {
+                        "enum": [
+                          "quote_request",
+                          "checkout"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "sku"
+                  ]
+                }
               }
             ]
           }
         }
       ]
+    },
+    "color": {
+      "type": "object",
+      "required": [
+        "base"
+      ],
+      "properties": {
+        "base": {
+          "enum": [
+            "black",
+            "white",
+            "grey",
+            "silver",
+            "blue",
+            "red",
+            "green",
+            "yellow",
+            "orange",
+            "brown",
+            "beige",
+            "pink",
+            "purple",
+            "gold",
+            "multi"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      }
     }
   }
 }

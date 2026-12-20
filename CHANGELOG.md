@@ -17,6 +17,10 @@ First public draft: Core and Records, Listings, and Businesses.
 - Core 3.2 and 4.3: resolved a conflict. The public skeleton's `anchors` may carry only public identifiers of buildings and real property; identifiers of shares, apartments, vehicles, boats and serial-numbered items never appear there.
 - Businesses 3.1 and 11: resolved a conflict. Section 11 required a verification for `name` and `status`, but the profile had no place for one. The profile now has `verification.name` and `verification.status`.
 
+### Aligned with implemented decisions
+
+- Listings 5.1 and 5.3, from the implemented validator: images may carry `role` and `alt`; `attributes` and `color` (`base` from a colour list, `name` in the seller's words); `service_history` adds `stated`; `vehicle_type`, with light vehicles exempt from the `mileage_km` and `fuel` minimum; the boat minimum is `make`, `model` and `year`, with `boat_type`, `hull_material` and `engines` defined; `renovations_statement` for real estate; a public price of 0 is rejected. Schema and examples updated.
+
 ### Changed (editorial, no change to the protocol)
 
 - Listings: section 9a renumbered to 10; Bindings, Conformance and Open questions are now 11, 12 and 13. References updated in Listings and Businesses.
