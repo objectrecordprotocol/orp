@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://objectrecordprotocol.org/schemas/0.1/record.schema.json",
+  "title": "ORP record read response",
+  "description": "GET /orp/objects/{ref}/record?link_id=..., Core 4.6. Holds only the fields the link allows. Object identifiers never appear here, Core 3.2.",
+  "type": "object",
+  "required": ["object_ref", "consent", "events", "updated_at"],
+  "properties": {
+    "object_ref": { "$ref": "common.schema.json#/$defs/object_ref" },
+    "type": { "type": "string" },
+    "consent": {
+      "type": "object",
+      "required": ["purpose", "fields", "expires_at"],
+      "properties": {
+        "purpose": { "type": "string" },
+        "fields": { "type": "array", "items": { "type": "string" } },
+        "expires_at": { "$ref": "common.schema.json#/$defs/datetime" }
+      }
+    },
+    "relations": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/relation" } },
+    "events": { "type": "array", "items": { "$ref": "event.schema.json" } },
+    "updated_at": { "$ref": "common.schema.json#/$defs/datetime" },
+    "object_id": false,
+    "object_ids": false
+  }
+}

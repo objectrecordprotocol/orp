@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://objectrecordprotocol.org/schemas/0.1/link-status.schema.json",
+  "title": "ORP link status",
+  "description": "GET /orp/links/{link_id}, Core 4.7. An unknown or foreign link_id gets the same answer as a revoked link.",
+  "type": "object",
+  "required": ["link_id", "status"],
+  "properties": {
+    "link_id": { "type": "string" },
+    "status": { "enum": ["active", "revoked", "expired"] },
+    "listing": {
+      "type": "object",
+      "required": ["source", "id"],
+      "properties": { "source": { "type": "string" }, "id": { "type": "string" } }
+    },
+    "object_ref": { "$ref": "common.schema.json#/$defs/object_ref" }
+  }
+}

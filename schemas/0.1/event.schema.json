@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://objectrecordprotocol.org/schemas/0.1/event.schema.json",
+  "title": "ORP record event",
+  "description": "An event in an object's record as a reader receives it, Core 4.1.",
+  "type": "object",
+  "required": ["id", "type", "attested_by", "reliability"],
+  "anyOf": [
+    { "required": ["date"] },
+    { "required": ["year"] }
+  ],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/event_id" },
+    "type": { "$ref": "#/$defs/event_type" },
+    "subtype": { "type": "string" },
+    "date": { "$ref": "common.schema.json#/$defs/date" },
+    "year": { "type": "integer", "minimum": 1000, "maximum": 9999 },
+    "status": { "enum": ["done", "in_progress", "planned"] },
+    "attested_by": { "$ref": "common.schema.json#/$defs/attested_by" },
+    "reliability": { "$ref": "common.schema.json#/$defs/reliability" },
+    "source_code": { "$ref": "common.schema.json#/$defs/source_code" },
+    "refs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/event_id" } },
+    "fulfils": { "oneOf": [ { "$ref": "common.schema.json#/$defs/event_id" }, { "type": "null" } ] },
+    "step": { "oneOf": [ { "type": "integer", "minimum": 1 }, { "type": "null" } ] },
+    "stage": { "type": "string" },
+    "scope": {
+      "description": "Deprecated hint kept for older readers. Relations take precedence, Core 3.5.",
+      "enum": ["building", "apartment", "property", "vehicle", "component"]
+    },
+    "documents": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/document_meta" } },
+    "description": { "type": "string", "maxLength": 2000 },
+    "prev": { "$ref": "common.schema.json#/$defs/event_id" },
+    "hash": { "type": "string" },
+    "sig": { "type": "string" },
+    "qualification_verified": {
+      "description": "Businesses 7.",
+      "type": "object",
+      "required": ["at", "by"],
+      "properties": {
+        "at": { "$ref": "common.schema.json#/$defs/date" },
+        "by": { "$ref": "common.schema.json#/$defs/domain" },
+        "status": { "type": "string" },
+        "checked_at": { "$ref": "common.schema.json#/$defs/datetime" }
+      }
+    }
+  },
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "renovation" } } }, "then": { "required": ["status"] } },
+    {
+      "description": "Owner entries are owner_stated, Core 3.9.",
+      "if": { "properties": { "attested_by": { "properties": { "role": { "const": "owner" } } } } },
+      "then": { "properties": { "reliability": { "enum": ["owner_stated", "unknown"] } } }
+    },
+    {
+      "description": "Software output is derived, Core 3.9.",
+      "if": { "properties": { "attested_by": { "properties": { "role": { "const": "keeper_ai" } } } } },
+      "then": { "properties": { "reliability": { "const": "derived" } } }
+    }
+  ],
+  "$defs": {
+    "event_type": {
+      "anyOf": [
+        {
+          "enum": ["renovation", "maintenance", "inspection", "damage", "ownership_change", "document", "alteration_notice", "decision", "detached", "attached", "state_change", "transferred"]
+        },
+        { "$ref": "common.schema.json#/$defs/namespaced_type" }
+      ]
+    }
+  }
+}

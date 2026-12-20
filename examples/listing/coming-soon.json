@@ -1,0 +1,34 @@
+{
+  "id": "V-2290",
+  "category": "vehicle",
+  "title": "Example Hatch 1.5 hybrid",
+  "make": "Example",
+  "model": "Hatch",
+  "year": 2023,
+  "mileage_km": 21000,
+  "fuel": "hybrid",
+  "price": {
+    "amount": 21900,
+    "currency": "EUR"
+  },
+  "state": "coming_soon",
+  "available_from": "2027-01-15",
+  "actions": [
+    "open",
+    "contact_seller"
+  ],
+  "location": {
+    "region": "FI-11",
+    "municipality": "Tampere"
+  },
+  "seller": {
+    "type": "dealer",
+    "name": "Example Cars Ltd",
+    "business_id": {
+      "scheme": "FI:YTUNNUS",
+      "value": "1234567-8"
+    }
+  },
+  "source_url": "https://cars.example/incoming/V-2290",
+  "updated_at": "2026-12-08T09:00:00+02:00"
+}

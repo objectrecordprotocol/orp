@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://objectrecordprotocol.org/schemas/0.1/feed.schema.json",
+  "title": "ORP feed file",
+  "description": "A listing source's feed, Listings 4.1. Paging is required above 500 items per file.",
+  "type": "object",
+  "required": ["orp", "generated_at", "items"],
+  "properties": {
+    "orp": { "$ref": "common.schema.json#/$defs/orp_version" },
+    "generated_at": { "$ref": "common.schema.json#/$defs/datetime" },
+    "items": { "type": "array", "maxItems": 500, "items": { "$ref": "listing.schema.json" } },
+    "next": { "oneOf": [ { "$ref": "common.schema.json#/$defs/url" }, { "type": "null" } ] }
+  }
+}

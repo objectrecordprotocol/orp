@@ -1,0 +1,11 @@
+{
+  "orp": "0.1",
+  "publisher": {
+    "name": "Example"
+  },
+  "roles": [
+    "listing_source"
+  ],
+  "updated_at": "2026-12-08T09:00:00+02:00",
+  "_expect": "a declared role needs its block (Listings 3.1)"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "AB123",
+  "category": "boat",
+  "title": "Example 34 Cruiser",
+  "make": "Example Yachts",
+  "model": "34 Cruiser",
+  "year": 2019,
+  "length_m": 10.5,
+  "boat_type": "sailboat",
+  "hull_material": "fiberglass",
+  "engine": "inboard diesel 22 kW",
+  "engine_hours": 410,
+  "vat_status": "paid",
+  "condition": "used",
+  "condition_grade": "good",
+  "price": {
+    "amount": 135000,
+    "currency": "EUR"
+  },
+  "state": "reserved",
+  "actions": [
+    "open",
+    "ask"
+  ],
+  "location": {
+    "region": "DE-MV",
+    "municipality": "Rostock"
+  },
+  "seller": {
+    "type": "broker",
+    "name": "Example Boat Brokers GmbH",
+    "business_id": {
+      "scheme": "EU:VAT",
+      "value": "DE123456789"
+    }
+  },
+  "source_url": "https://boats.example/listings/AB123",
+  "updated_at": "2026-12-08T09:00:00+02:00"
+}

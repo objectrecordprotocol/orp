@@ -1,0 +1,23 @@
+{
+  "type": "renovation",
+  "subtype": "waterproofing",
+  "date": "2021-05-12",
+  "status": "done",
+  "attested_by": {
+    "role": "professional",
+    "business_id": {
+      "scheme": "FI:YTUNNUS",
+      "value": "1234567-8"
+    },
+    "qualification": "waterproofer"
+  },
+  "refs": [
+    "buildings.example:ev-31"
+  ],
+  "documents": [
+    {
+      "kind": "inspection_report",
+      "sha256": "9f2c0d41"
+    }
+  ]
+}

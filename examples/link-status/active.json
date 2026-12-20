@@ -1,0 +1,12 @@
+{
+  "link_id": "lnk_51b0",
+  "status": "active",
+  "listing": {
+    "source": "broker.example",
+    "id": "a82c110b"
+  },
+  "object_ref": {
+    "record_keeper": "keeper.example",
+    "ref": "K-1005"
+  }
+}

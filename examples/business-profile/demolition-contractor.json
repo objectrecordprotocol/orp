@@ -1,0 +1,128 @@
+{
+  "business_ref": {
+    "business_keeper": "businesses.example",
+    "ref": "B-0412"
+  },
+  "business_ids": [
+    {
+      "scheme": "FI:YTUNNUS",
+      "value": "1234567-8",
+      "verification": {
+        "method": "register_check",
+        "via": "open_data",
+        "checked_at": "2026-12-09T06:00:00+02:00"
+      }
+    }
+  ],
+  "name": "Example Demolition Ltd",
+  "legal_form": "limited_company",
+  "status": "active",
+  "verification": {
+    "name": {
+      "method": "register_check",
+      "via": "open_data",
+      "checked_at": "2026-12-09T06:00:00+02:00"
+    },
+    "status": {
+      "method": "register_check",
+      "via": "open_data",
+      "checked_at": "2026-12-09T06:00:00+02:00"
+    }
+  },
+  "domicile": {
+    "country": "FI",
+    "municipality": "Tampere",
+    "lau": "837"
+  },
+  "industry": [
+    {
+      "scheme": "EU:NACE-2.1",
+      "code": "43.11"
+    }
+  ],
+  "domains": [
+    {
+      "domain": "demolition.example",
+      "verification": {
+        "method": "dns_txt",
+        "checked_at": "2026-12-09T06:00:00+02:00"
+      }
+    }
+  ],
+  "registrations": [
+    {
+      "type": "prepayment_register",
+      "status": "registered",
+      "since": "2015-03-01",
+      "attested_by": {
+        "role": "register",
+        "scheme": "FI:YTJ"
+      },
+      "verification": {
+        "method": "register_check",
+        "via": "api",
+        "checked_at": "2026-12-09T06:00:00+02:00"
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": "businesses.example:cr-77",
+      "type": "asbestos_removal_permit",
+      "issuer": {
+        "name": "[issuing authority]",
+        "scheme": "FI:AUTHORITY"
+      },
+      "number": "[permit number]",
+      "scope": "Asbestos removal work",
+      "valid_from": "2024-03-01",
+      "valid_until": "2029-02-28",
+      "status": "active",
+      "reliability": "documented",
+      "attested_by": {
+        "role": "register",
+        "scheme": "FI:REGISTER"
+      },
+      "verification": {
+        "method": "register_check",
+        "via": "manual",
+        "checked_at": "2026-12-09T06:00:00+02:00",
+        "by": "businesses.example"
+      },
+      "documents": [
+        {
+          "kind": "permit_decision",
+          "sha256": "9f2c0d41",
+          "shareable": false
+        }
+      ]
+    },
+    {
+      "id": "businesses.example:cr-81",
+      "type": "staff_qualification",
+      "qualification": "fi.hot_work_card",
+      "holders": 4,
+      "status": "active",
+      "reliability": "self_stated",
+      "verification": {
+        "method": "none"
+      }
+    }
+  ],
+  "service_area": {
+    "regions": [
+      "FI-11",
+      "FI-06"
+    ]
+  },
+  "contact": {
+    "email": "office@demolition.example",
+    "url": "https://demolition.example"
+  },
+  "orp_manifest": "https://demolition.example/.well-known/orp.json",
+  "control": {
+    "method": "domain",
+    "at": "2026-12-09T06:00:00+02:00"
+  },
+  "updated_at": "2026-12-09T06:00:00+02:00"
+}

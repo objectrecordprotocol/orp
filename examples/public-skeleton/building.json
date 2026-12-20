@@ -1,0 +1,26 @@
+{
+  "object_ref": {
+    "record_keeper": "buildings.example",
+    "ref": "B-0001"
+  },
+  "type": "building",
+  "anchors": [
+    {
+      "scheme": "FI:PRT",
+      "value": "100000000A"
+    }
+  ],
+  "properties": {
+    "building_year": 1962,
+    "floor_area_m2": 4120
+  },
+  "relations": [
+    {
+      "type": "part_of",
+      "object_ref": {
+        "record_keeper": "buildings.example",
+        "ref": "P-0001"
+      }
+    }
+  ]
+}

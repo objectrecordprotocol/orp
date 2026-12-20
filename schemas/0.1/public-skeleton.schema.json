@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://objectrecordprotocol.org/schemas/0.1/public-skeleton.schema.json",
+  "title": "ORP public skeleton",
+  "description": "GET /orp/objects/{ref}/public, Core 4.3. Base data from public registers only. Must not reveal whether owner or professional entries exist (Core 3.8), so it carries no events, counts or consent.",
+  "type": "object",
+  "required": [
+    "object_ref",
+    "type"
+  ],
+  "properties": {
+    "object_ref": {
+      "$ref": "common.schema.json#/$defs/object_ref"
+    },
+    "type": {
+      "type": "string"
+    },
+    "anchors": {
+      "description": "Only public identifiers of buildings and real property, Core 3.2 and 4.3.",
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "common.schema.json#/$defs/object_id"
+          },
+          {
+            "properties": {
+              "scheme": {
+                "not": {
+                  "enum": [
+                    "FI:HC-SHARES",
+                    "FI:PHT",
+                    "VIN",
+                    "HIN",
+                    "SGTIN",
+                    "serial"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "properties": {
+      "type": "object"
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/relation"
+      }
+    },
+    "events": false,
+    "event_count": false,
+    "consent": false
+  }
+}

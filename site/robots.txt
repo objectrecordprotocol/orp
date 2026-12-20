@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Machine-readable entry point for agents: /llms.txt

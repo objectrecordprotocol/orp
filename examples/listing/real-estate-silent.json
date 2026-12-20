@@ -1,0 +1,32 @@
+{
+  "id": "s-77f1",
+  "category": "real_estate",
+  "title": "2 rooms, about 55 m², Helsinki",
+  "property_type": "apartment",
+  "tenure": "housing_company_share",
+  "rooms": 2,
+  "living_area_m2": 55,
+  "debt_free_price": {
+    "amount": 490000,
+    "currency": "EUR"
+  },
+  "price": {
+    "amount": 490000,
+    "currency": "EUR"
+  },
+  "price_status": "wish",
+  "state": "silent",
+  "actions": [
+    "contact_seller"
+  ],
+  "location": {
+    "region": "FI-18",
+    "municipality": "Helsinki"
+  },
+  "seller": {
+    "type": "private",
+    "ref": "keeper.example:p-9c1e"
+  },
+  "source_url": "https://keeper.example/silent/s-77f1",
+  "updated_at": "2026-12-08T09:00:00+02:00"
+}

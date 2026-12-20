@@ -1,0 +1,78 @@
+{
+  "object_ref": {
+    "record_keeper": "buildings.example",
+    "ref": "B-0001"
+  },
+  "consent": {
+    "purpose": "sale",
+    "fields": [
+      "renovations"
+    ],
+    "expires_at": "2027-05-24T00:00:00+03:00"
+  },
+  "relations": [
+    {
+      "type": "part_of",
+      "object_ref": {
+        "record_keeper": "buildings.example",
+        "ref": "P-0001"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "buildings.example:ev-7",
+      "type": "renovation",
+      "subtype": "pipes",
+      "date": "2019-06-30",
+      "status": "done",
+      "attested_by": {
+        "role": "property_manager",
+        "business_id": {
+          "scheme": "FI:YTUNNUS",
+          "value": "1234567-8"
+        }
+      },
+      "reliability": "documented",
+      "source_code": {
+        "scheme": "FI:HTJ",
+        "code": "PUTKI"
+      }
+    },
+    {
+      "id": "buildings.example:ev-31",
+      "type": "inspection",
+      "subtype": "renovation_passport",
+      "date": "2025-03-14",
+      "attested_by": {
+        "role": "professional",
+        "business_id": {
+          "scheme": "FI:YTUNNUS",
+          "value": "1234567-8"
+        },
+        "qualification": "energy_expert"
+      },
+      "reliability": "documented"
+    },
+    {
+      "id": "buildings.example:ev-32",
+      "type": "renovation",
+      "subtype": "roof",
+      "year": 2028,
+      "status": "planned",
+      "step": 1,
+      "refs": [
+        "buildings.example:ev-31"
+      ],
+      "attested_by": {
+        "role": "housing_company",
+        "business_id": {
+          "scheme": "FI:YTUNNUS",
+          "value": "2345678-9"
+        }
+      },
+      "reliability": "documented"
+    }
+  ],
+  "updated_at": "2026-12-02T06:00:00+02:00"
+}

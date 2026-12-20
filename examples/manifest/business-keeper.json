@@ -1,0 +1,32 @@
+{
+  "orp": "0.1",
+  "publisher": {
+    "name": "Example Business Keeper Ltd",
+    "business_id": {
+      "scheme": "FI:YTUNNUS",
+      "value": "7654321-0"
+    },
+    "country": "FI"
+  },
+  "roles": [
+    "business_keeper"
+  ],
+  "business_keeper": {
+    "profile": "https://businesses.example/orp/businesses/{ref}",
+    "lookup": "https://businesses.example/orp/businesses?scheme={scheme}&value={value}",
+    "credentials": "https://businesses.example/orp/businesses/{ref}/credentials",
+    "verification_methods": [
+      "register_check",
+      "document_review",
+      "dns_txt"
+    ],
+    "credential_types": [
+      "asbestos_removal_permit",
+      "electrical_contractor",
+      "liability_insurance"
+    ],
+    "use_terms": "https://businesses.example/orp/terms"
+  },
+  "contact": "orp@businesses.example",
+  "updated_at": "2026-12-09T06:00:00+02:00"
+}

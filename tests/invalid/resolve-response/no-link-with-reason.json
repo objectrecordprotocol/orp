@@ -1,0 +1,5 @@
+{
+  "result": "no_link",
+  "reason": "no_consent",
+  "_expect": "every negative case gives the same answer (Core 3.8)"
+}

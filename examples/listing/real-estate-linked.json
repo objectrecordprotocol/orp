@@ -1,0 +1,97 @@
+{
+  "id": "a82c110b",
+  "category": "real_estate",
+  "title": "2 rooms + kitchen, 55 m², Helsinki",
+  "property_type": "apartment",
+  "tenure": "housing_company_share",
+  "rooms": 2,
+  "living_area_m2": 55,
+  "floor": 3,
+  "building_year": 1962,
+  "debt_free_price": {
+    "amount": 490000,
+    "currency": "EUR"
+  },
+  "price": {
+    "amount": 472000,
+    "currency": "EUR"
+  },
+  "housing_company": {
+    "name": "Example Housing Ltd",
+    "business_id": {
+      "scheme": "FI:YTUNNUS",
+      "value": "2345678-9"
+    },
+    "loan_share": {
+      "amount": 18000,
+      "currency": "EUR"
+    },
+    "charges": {
+      "maintenance_monthly": {
+        "amount": 260,
+        "currency": "EUR"
+      },
+      "financing_monthly": {
+        "amount": 95,
+        "currency": "EUR"
+      }
+    }
+  },
+  "renovations": [
+    {
+      "type": "pipes",
+      "year": 2019,
+      "status": "done"
+    },
+    {
+      "type": "roof",
+      "year": 2028,
+      "status": "planned"
+    }
+  ],
+  "energy_class": {
+    "value": "C",
+    "scheme": "FI:2018"
+  },
+  "state": "for_sale",
+  "actions": [
+    "open",
+    "contact_seller",
+    "ask",
+    "book"
+  ],
+  "location": {
+    "region": "FI-18",
+    "municipality": "Helsinki"
+  },
+  "seller": {
+    "type": "broker",
+    "name": "Example Brokers Ltd",
+    "business_id": {
+      "scheme": "FI:YTUNNUS",
+      "value": "1234567-8"
+    }
+  },
+  "source_url": "https://broker.example/listings/a82c110b",
+  "object_ref": {
+    "record_keeper": "keeper.example",
+    "ref": "K-1005-S"
+  },
+  "enrichment": [
+    {
+      "source": "keeper.example",
+      "link_id": "lnk_51b0",
+      "method": "owner_confirmed",
+      "fields": [
+        "renovations",
+        "maintenance"
+      ]
+    }
+  ],
+  "provenance": {
+    "renovations": {
+      "reliability": "owner_stated"
+    }
+  },
+  "updated_at": "2026-12-08T09:00:00+02:00"
+}

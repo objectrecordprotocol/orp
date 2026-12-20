@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://objectrecordprotocol.org/schemas/0.1/event-write.schema.json",
+  "title": "ORP event write request [v0.2]",
+  "description": "POST /orp/objects/{ref}/events, Core 4.10. The record keeper assigns id, prev, hash and sig, and sets reliability from the attester, so a writer does not send them.",
+  "type": "object",
+  "required": ["type", "attested_by"],
+  "anyOf": [
+    { "required": ["date"] },
+    { "required": ["year"] }
+  ],
+  "properties": {
+    "type": { "$ref": "event.schema.json#/$defs/event_type" },
+    "subtype": { "type": "string" },
+    "date": { "$ref": "common.schema.json#/$defs/date" },
+    "year": { "type": "integer", "minimum": 1000, "maximum": 9999 },
+    "status": { "enum": ["done", "in_progress", "planned"] },
+    "attested_by": { "$ref": "common.schema.json#/$defs/attested_by" },
+    "source_code": { "$ref": "common.schema.json#/$defs/source_code" },
+    "refs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/event_id" } },
+    "fulfils": { "$ref": "common.schema.json#/$defs/event_id" },
+    "step": { "type": "integer", "minimum": 1 },
+    "stage": { "type": "string" },
+    "documents": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/document_meta" } },
+    "description": { "type": "string", "maxLength": 2000 },
+    "id": false,
+    "prev": false,
+    "hash": false,
+    "sig": false,
+    "reliability": false
+  },
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "renovation" } } }, "then": { "required": ["status"] } }
+  ]
+}

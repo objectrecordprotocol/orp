@@ -1,0 +1,23 @@
+{
+  "listing": {
+    "source": "broker.example",
+    "id": "a82c110b",
+    "source_url": "https://broker.example/listings/a82c110b",
+    "state": "for_sale"
+  },
+  "object_ids": [
+    {
+      "scheme": "FI:HC-SHARES",
+      "value": "2345678-9:120-299"
+    }
+  ],
+  "hints": {
+    "housing_company_name": "Example Housing Ltd",
+    "share_numbers": "120-299",
+    "stairway": "A",
+    "apartment": "20",
+    "municipality": "Helsinki",
+    "postal_code": "00900"
+  },
+  "via": null
+}

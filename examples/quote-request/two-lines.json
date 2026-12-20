@@ -1,0 +1,42 @@
+{
+  "orp": "0.1",
+  "request_id": "qr_01JEXAMPLE",
+  "lines": [
+    {
+      "sku": "NAM-2100",
+      "qty": 1,
+      "note": ""
+    },
+    {
+      "sku": "H14-2100",
+      "qty": 2
+    }
+  ],
+  "buyer": {
+    "company": "[company]",
+    "business_id": {
+      "scheme": "FI:YTUNNUS",
+      "value": "3456789-0"
+    },
+    "contact_name": "[name]",
+    "email": "buyer@example.org"
+  },
+  "delivery": {
+    "postal_code": "33100",
+    "municipality": "Tampere",
+    "needed_by": "2026-12-15",
+    "method": "delivery"
+  },
+  "context": {
+    "use": "asbestos removal, 120 m2"
+  },
+  "agent": {
+    "id": "agt_example",
+    "name": "Example Assistant"
+  },
+  "consent": {
+    "given_at": "2026-12-08T11:20:00+02:00",
+    "scope": "share buyer details with this seller for this request"
+  },
+  "created_at": "2026-12-08T11:20:05+02:00"
+}

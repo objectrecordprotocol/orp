@@ -1,0 +1,53 @@
+{
+  "orp": "0.1",
+  "publisher": {
+    "name": "Example Machines Ltd",
+    "business_id": {
+      "scheme": "FI:YTUNNUS",
+      "value": "1234567-8"
+    },
+    "country": "FI",
+    "business_profile": "https://businesses.example/orp/businesses/B-0412"
+  },
+  "roles": [
+    "listing_source"
+  ],
+  "listing_source": {
+    "feeds": [
+      {
+        "profile": "product",
+        "url": "https://machines.example/orp/products.json",
+        "changes_url": "https://machines.example/orp/products/changes"
+      }
+    ],
+    "search": "https://machines.example/orp/search",
+    "update_interval_min": 60,
+    "lang": [
+      "fi",
+      "en"
+    ],
+    "actions": {
+      "contact_seller": {
+        "endpoint": "https://machines.example/orp/contact",
+        "fallback_email": "sales@machines.example"
+      },
+      "quote_request": {
+        "endpoint": "https://machines.example/orp/quote",
+        "requires": [
+          "buyer.company",
+          "buyer.business_id",
+          "buyer.contact_name",
+          "buyer.email"
+        ],
+        "max_lines": 100,
+        "fallback_email": "sales@machines.example"
+      }
+    },
+    "agent_rules": {
+      "store": "session_only",
+      "attribution": "required"
+    }
+  },
+  "contact": "orp@machines.example",
+  "updated_at": "2026-12-08T09:00:00+02:00"
+}

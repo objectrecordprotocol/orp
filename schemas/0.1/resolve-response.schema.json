@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://objectrecordprotocol.org/schemas/0.1/resolve-response.schema.json",
+  "title": "ORP resolve response",
+  "description": "Core 4.4. Every negative case is the same { \"result\": \"no_link\" } with nothing else (no oracle, Core 3.8).",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["result", "link"],
+      "properties": {
+        "result": { "const": "linked" },
+        "link": {
+          "type": "object",
+          "required": ["link_id", "object_ref", "method", "fields", "purpose", "expires_at"],
+          "properties": {
+            "link_id": { "type": "string" },
+            "object_ref": { "$ref": "common.schema.json#/$defs/object_ref" },
+            "method": { "enum": ["owner_confirmed", "id_match", "hint_match"] },
+            "matched_on": { "type": "array", "items": { "type": "string" } },
+            "fields": { "type": "array", "items": { "type": "string" } },
+            "purpose": { "type": "string" },
+            "use_terms": { "$ref": "common.schema.json#/$defs/url" },
+            "expires_at": { "$ref": "common.schema.json#/$defs/datetime" }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["result"],
+      "properties": { "result": { "const": "pending_owner" } }
+    },
+    {
+      "type": "object",
+      "required": ["result"],
+      "properties": { "result": { "const": "no_link" } },
+      "additionalProperties": false
+    }
+  ]
+}

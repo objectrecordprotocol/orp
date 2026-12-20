@@ -1,0 +1,14 @@
+{
+  "object_ref": {
+    "record_keeper": "keeper.example",
+    "ref": "K-1005"
+  },
+  "type": "apartment",
+  "anchors": [
+    {
+      "scheme": "FI:PHT",
+      "value": "100000000A001"
+    }
+  ],
+  "_expect": "apartment identifiers never appear in a skeleton (Core 3.2, 4.3)"
+}

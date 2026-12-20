@@ -1,0 +1,36 @@
+{
+  "orp": "0.1",
+  "publisher": {
+    "name": "Example Keeper Ltd",
+    "business_id": {
+      "scheme": "FI:YTUNNUS",
+      "value": "1234567-8"
+    },
+    "country": "FI"
+  },
+  "roles": [
+    "record_keeper"
+  ],
+  "record_keeper": {
+    "resolve": "https://keeper.example/orp/objects/resolve",
+    "record": "https://keeper.example/orp/objects/{ref}/record",
+    "links": "https://keeper.example/orp/links/{link_id}",
+    "public": "https://keeper.example/orp/objects/{ref}/public",
+    "object_schemes": [
+      "FI:HC-SHARES",
+      "FI:PRT",
+      "VIN"
+    ],
+    "event_types": [
+      "renovation",
+      "maintenance",
+      "inspection",
+      "damage",
+      "ownership_change",
+      "document"
+    ],
+    "use_terms": "https://keeper.example/orp/terms"
+  },
+  "contact": "orp@keeper.example",
+  "updated_at": "2026-12-02T09:00:00+02:00"
+}

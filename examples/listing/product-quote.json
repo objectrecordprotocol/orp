@@ -1,0 +1,37 @@
+{
+  "id": "1669",
+  "category": "product",
+  "title": "Negative air machine H14, 2 100 m³/h",
+  "brand": "Example",
+  "sku": "NAM-2100",
+  "unit": "piece",
+  "condition": "new",
+  "filter_class": "H14",
+  "airflow_m3h": 2100,
+  "price_status": "on_request",
+  "quote_available": true,
+  "state": "for_sale",
+  "actions": [
+    "open",
+    "contact_seller",
+    "quote_request"
+  ],
+  "location": {
+    "region": "FI-18",
+    "municipality": "Vantaa"
+  },
+  "seller": {
+    "type": "shop",
+    "name": "Example Machines Ltd",
+    "business_id": {
+      "scheme": "FI:YTUNNUS",
+      "value": "1234567-8"
+    },
+    "business_ref": {
+      "business_keeper": "businesses.example",
+      "ref": "B-0412"
+    }
+  },
+  "source_url": "https://machines.example/products/nam-2100",
+  "updated_at": "2026-12-08T09:00:00+02:00"
+}

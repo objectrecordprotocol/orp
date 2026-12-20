@@ -1,0 +1,59 @@
+{
+  "object_ref": {
+    "record_keeper": "keeper.example",
+    "ref": "K-1005"
+  },
+  "consent": {
+    "purpose": "sale",
+    "fields": [
+      "renovations",
+      "maintenance"
+    ],
+    "expires_at": "2027-05-24T00:00:00+03:00"
+  },
+  "relations": [
+    {
+      "type": "part_of",
+      "object_ref": {
+        "record_keeper": "buildings.example",
+        "ref": "B-0001"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "keeper.example:ev-12",
+      "type": "renovation",
+      "subtype": "kitchen",
+      "year": 2023,
+      "status": "done",
+      "attested_by": {
+        "role": "owner"
+      },
+      "reliability": "owner_stated"
+    },
+    {
+      "id": "keeper.example:ev-19",
+      "type": "maintenance",
+      "subtype": "chimney_sweep",
+      "date": "2026-10-12",
+      "attested_by": {
+        "role": "professional",
+        "business_id": {
+          "scheme": "FI:YTUNNUS",
+          "value": "1234567-8"
+        }
+      },
+      "reliability": "documented",
+      "documents": [
+        {
+          "kind": "service_report",
+          "year": 2026,
+          "sha256": "9f2c0d41",
+          "shareable": true
+        }
+      ]
+    }
+  ],
+  "updated_at": "2026-12-02T06:00:00+02:00"
+}

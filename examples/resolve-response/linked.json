@@ -1,0 +1,25 @@
+{
+  "result": "linked",
+  "link": {
+    "link_id": "lnk_51b0",
+    "object_ref": {
+      "record_keeper": "keeper.example",
+      "ref": "K-1005"
+    },
+    "method": "hint_match",
+    "matched_on": [
+      "housing_company_name",
+      "share_numbers",
+      "stairway",
+      "apartment"
+    ],
+    "fields": [
+      "renovations",
+      "maintenance",
+      "documents_meta"
+    ],
+    "purpose": "sale",
+    "use_terms": "https://keeper.example/orp/terms",
+    "expires_at": "2027-05-24T00:00:00+03:00"
+  }
+}

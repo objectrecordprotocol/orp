@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://objectrecordprotocol.org/schemas/0.1/common.schema.json",
+  "title": "ORP common definitions",
+  "description": "Shared building blocks from ORP Core and Records v0.1. Referenced by the other schemas.",
+  "$defs": {
+    "orp_version": {
+      "description": "Protocol version, Core 3.10.",
+      "type": "string",
+      "pattern": "^0\\.[0-9]+$"
+    },
+    "datetime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "url_template": {
+      "description": "An https URL that may contain {placeholders}.",
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{1,62}$"
+    },
+    "namespaced_type": {
+      "description": "A reverse-domain extension type, Core 3.12, e.g. com.example.energy_survey.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9_-]+)+$"
+    },
+    "scheme_value": {
+      "type": "object",
+      "required": [
+        "scheme",
+        "value"
+      ],
+      "properties": {
+        "scheme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "object_id": {
+      "description": "An object identifier, Core 3.2. Exchanged only between a linker and a record keeper during resolve; never published.",
+      "$ref": "#/$defs/scheme_value",
+      "properties": {
+        "scheme": {
+          "anyOf": [
+            {
+              "enum": [
+                "VIN",
+                "HIN",
+                "SGTIN",
+                "serial"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^[A-Z]{2}:[A-Z0-9-]+$"
+            }
+          ]
+        }
+      }
+    },
+    "business_id": {
+      "description": "A business identifier, Core 3.4.",
+      "$ref": "#/$defs/scheme_value",
+      "properties": {
+        "scheme": {
+          "anyOf": [
+            {
+              "enum": [
+                "EU:VAT",
+                "LEI"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^[A-Z]{2}:[A-Z0-9-]+$"
+            }
+          ]
+        }
+      }
+    },
+    "source_code": {
+      "description": "A code value from an authority or standard, carried with its scheme, Core 3.12.",
+      "type": "object",
+      "required": [
+        "scheme",
+        "code"
+      ],
+      "properties": {
+        "scheme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "object_ref": {
+      "description": "A pseudonymous reference to an object at its record keeper, Core 3.3.",
+      "type": "object",
+      "required": [
+        "record_keeper",
+        "ref"
+      ],
+      "properties": {
+        "record_keeper": {
+          "$ref": "#/$defs/domain"
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "event_id": {
+      "description": "An event ID namespaced by its record keeper, Core 3.3: keeper.example:ev-42.",
+      "type": "string",
+      "pattern": "^[a-z0-9.-]+\\.[a-z0-9-]+:.+$"
+    },
+    "reliability": {
+      "description": "Core 3.9.",
+      "enum": [
+        "documented",
+        "owner_stated",
+        "derived",
+        "unknown"
+      ]
+    },
+    "attested_by": {
+      "description": "Who attests a fact, Core 3.9. Organisations by role and business ID, never a person.",
+      "type": "object",
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "anyOf": [
+            {
+              "enum": [
+                "register",
+                "professional",
+                "housing_company",
+                "property_manager",
+                "utility",
+                "owner",
+                "keeper_ai"
+              ]
+            },
+            {
+              "$ref": "#/$defs/namespaced_type"
+            }
+          ]
+        },
+        "scheme": {
+          "type": "string"
+        },
+        "business_id": {
+          "$ref": "#/$defs/business_id"
+        },
+        "qualification": {
+          "type": "string"
+        },
+        "credential_ref": {
+          "description": "Businesses 7.",
+          "type": "object",
+          "required": [
+            "business_keeper",
+            "ref",
+            "credential"
+          ],
+          "properties": {
+            "business_keeper": {
+              "$ref": "#/$defs/domain"
+            },
+            "ref": {
+              "type": "string"
+            },
+            "credential": {
+              "$ref": "#/$defs/event_id"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "register"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "scheme"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "enum": [
+                  "professional",
+                  "housing_company",
+                  "property_manager",
+                  "utility"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "business_id"
+            ]
+          }
+        }
+      ]
+    },
+    "money": {
+      "type": "object",
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      }
+    },
+    "document_meta": {
+      "description": "Document metadata only, Core 4.1.",
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "shareable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "relation": {
+      "description": "Core 3.5. instance_of [v0.2] points to a catalogue product by its identifier instead of an object_ref.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "part_of",
+            "contains",
+            "entitles",
+            "entitled_by",
+            "instance_of"
+          ]
+        },
+        "object_ref": {
+          "$ref": "#/$defs/object_ref"
+        },
+        "product": {
+          "$ref": "#/$defs/scheme_value",
+          "properties": {
+            "scheme": {
+              "anyOf": [
+                {
+                  "const": "GTIN"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9.-]+:sku$"
+                }
+              ]
+            }
+          }
+        },
+        "transfer": {
+          "enum": [
+            "independent",
+            "with_parent"
+          ],
+          "default": "independent"
+        }
+      },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "instance_of"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "product"
+        ],
+        "properties": {
+          "object_ref": false,
+          "transfer": false
+        }
+      },
+      "else": {
+        "required": [
+          "object_ref"
+        ],
+        "properties": {
+          "product": false
+        }
+      }
+    },
+    "state": {
+      "description": "Object states, Core 2.1.",
+      "enum": [
+        "not_for_sale",
+        "silent",
+        "for_sale",
+        "reserved",
+        "sold"
+      ]
+    },
+    "action": {
+      "description": "Object actions, Core 3.6 and Listings 6.2.",
+      "enum": [
+        "open",
+        "contact_seller",
+        "ask",
+        "book",
+        "make_offer",
+        "quote_request",
+        "checkout",
+        "transfer"
+      ]
+    },
+    "actions": {
+      "description": "The actions allowed now. Required wherever there is a state. An empty list means read only, Core 3.6 rule 1.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/action"
+      },
+      "uniqueItems": true
+    },
+    "consent_record": {
+      "description": "The buyer's consent recorded in an action request, Listings 6.1 rule 1.",
+      "type": "object",
+      "required": [
+        "given_at",
+        "scope"
+      ],
+      "properties": {
+        "given_at": {
+          "$ref": "#/$defs/datetime"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "agent": {
+      "description": "The calling agent, Listings 6.1 rule 4.",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

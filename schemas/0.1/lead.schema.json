@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://objectrecordprotocol.org/schemas/0.1/lead.schema.json",
+  "title": "ORP lead",
+  "description": "contact_seller, book and make_offer requests, Listings 6.3. Sent only with the buyer's recorded consent, to one seller.",
+  "type": "object",
+  "required": ["orp", "listing_id", "kind", "buyer", "agent", "consent", "created_at"],
+  "properties": {
+    "orp": { "$ref": "common.schema.json#/$defs/orp_version" },
+    "lead_id": { "type": "string" },
+    "listing_id": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["contact", "booking", "offer"] },
+    "buyer": {
+      "type": "object",
+      "required": ["name"],
+      "anyOf": [ { "required": ["email"] }, { "required": ["phone"] } ],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" }
+      }
+    },
+    "message": { "type": "string", "maxLength": 2000 },
+    "booking": {
+      "type": "object",
+      "required": ["preferred_times"],
+      "properties": { "preferred_times": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/datetime" } } }
+    },
+    "offer": {
+      "type": "object",
+      "required": ["amount", "currency"],
+      "properties": {
+        "amount": { "type": "number", "exclusiveMinimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+      }
+    },
+    "agent": { "$ref": "common.schema.json#/$defs/agent" },
+    "consent": { "$ref": "common.schema.json#/$defs/consent_record" },
+    "created_at": { "$ref": "common.schema.json#/$defs/datetime" }
+  },
+  "allOf": [
+    { "if": { "properties": { "kind": { "const": "booking" } } }, "then": { "required": ["booking"] } },
+    { "if": { "properties": { "kind": { "const": "offer" } } }, "then": { "required": ["offer"] } }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "orp": "0.1",
+  "lead_id": "ld_01JEXAMPLE",
+  "listing_id": "V-2231",
+  "kind": "booking",
+  "buyer": {
+    "name": "[name]",
+    "email": "buyer@example.org"
+  },
+  "message": "Could I test drive it on Thursday morning?",
+  "booking": {
+    "preferred_times": [
+      "2026-12-10T10:00:00+02:00",
+      "2026-12-11T10:00:00+02:00"
+    ]
+  },
+  "agent": {
+    "id": "agt_example",
+    "name": "Example Assistant"
+  },
+  "consent": {
+    "given_at": "2026-12-08T11:20:00+02:00",
+    "scope": "share buyer details with this seller for this request"
+  },
+  "created_at": "2026-12-08T11:20:05+02:00"
+}

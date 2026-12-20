@@ -1,0 +1,47 @@
+{
+  "object_ref": {
+    "record_keeper": "keeper.example",
+    "ref": "K-1005-HP"
+  },
+  "type": "heat_pump",
+  "consent": {
+    "purpose": "insurance_claim",
+    "fields": [
+      "maintenance"
+    ],
+    "expires_at": "2027-04-30T00:00:00+03:00"
+  },
+  "relations": [
+    {
+      "type": "part_of",
+      "object_ref": {
+        "record_keeper": "keeper.example",
+        "ref": "K-1005"
+      },
+      "transfer": "with_parent"
+    },
+    {
+      "type": "instance_of",
+      "product": {
+        "scheme": "GTIN",
+        "value": "06414100000017"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "keeper.example:ev-60",
+      "type": "maintenance",
+      "date": "2025-09-03",
+      "reliability": "documented",
+      "attested_by": {
+        "role": "professional",
+        "business_id": {
+          "scheme": "FI:YTUNNUS",
+          "value": "1234567-8"
+        }
+      }
+    }
+  ],
+  "updated_at": "2026-12-02T06:00:00+02:00"
+}

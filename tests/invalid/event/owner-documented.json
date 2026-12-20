@@ -1,0 +1,11 @@
+{
+  "id": "keeper.example:ev-12",
+  "type": "renovation",
+  "year": 2023,
+  "status": "done",
+  "attested_by": {
+    "role": "owner"
+  },
+  "reliability": "documented",
+  "_expect": "owner entries are owner_stated (Core 3.9)"
+}
