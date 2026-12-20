@@ -15,7 +15,6 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
-DOMAIN = "objectrecordprotocol.org"
 REPO = "objectrecordprotocol/orp"
 REPO_URL = f"https://github.com/{REPO}"
 VERSION = "v0.1 draft"
@@ -168,20 +167,12 @@ def build():
 
     landing = (ROOT / "site" / "index.html").read_text(encoding="utf-8").replace("{{repo}}", REPO_URL)
     (OUT / "index.html").write_text(landing, encoding="utf-8")
-    for name in ("llms.txt", "robots.txt", "favicon.svg"):
+    # _redirects and _headers are read by Cloudflare Pages; the /orp extension namespace (Listings 11) is a redirect there.
+    for name in ("llms.txt", "robots.txt", "favicon.svg", "_redirects", "_headers"):
         shutil.copy(ROOT / "site" / name, OUT / name)
-    (OUT / "CNAME").write_text(DOMAIN + "\n", encoding="utf-8")
-    (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
     content404 = f'<div class="overview"><h1>Not found</h1><p class="sub">This page does not exist. Start from the <a href="/">home page</a> or the <a href="/spec/">specification</a>.</p></div>'
     (OUT / "404.html").write_text(page("Not found", "Page not found.", content404, "", "/"), encoding="utf-8")
-
-    # The ORP extension namespace used by bindings (Listings 11) resolves to the bindings section.
-    ns = OUT / "orp" / "index.html"
-    ns.parent.mkdir()
-    ns.write_text('<!doctype html><meta charset="utf-8"><title>ORP namespace</title>'
-                  '<meta http-equiv="refresh" content="0; url=/spec/listings/#s11">'
-                  '<link rel="canonical" href="/spec/listings/#s11"><a href="/spec/listings/#s11">ORP bindings</a>\n', encoding="utf-8")
 
     shutil.copytree(ROOT / "schemas", OUT / "schemas")
     shutil.copytree(ROOT / "examples", OUT / "examples")

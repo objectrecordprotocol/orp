@@ -1,0 +1,24 @@
+# Cloudflare Pages headers. https://developers.cloudflare.com/pages/configuration/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# Schemas and examples are fetched by validators and tools on other origins.
+/schemas/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/examples/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+# Raw Markdown of the specification, read by agents (llms.txt links here).
+/spec/*.md
+  Access-Control-Allow-Origin: *
+  Content-Type: text/markdown; charset=utf-8
+
+/llms.txt
+  Access-Control-Allow-Origin: *
+  Content-Type: text/plain; charset=utf-8

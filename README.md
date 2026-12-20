@@ -39,7 +39,18 @@ python scripts/build_site.py                      # builds _site/
 python -m http.server 8000 --directory _site      # preview at http://localhost:8000
 ```
 
-Every push to `main` validates, builds and publishes the site to GitHub Pages (`.github/workflows/site.yml`).
+The site is hosted on Cloudflare Pages, connected to this repository. Every push to `main` publishes the site, and every pull request gets its own preview URL, so a change to the specification can be read rendered before it is merged. GitHub Actions (`.github/workflows/validate.yml`) validates the schemas and examples and checks that the site builds.
+
+Cloudflare Pages settings:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `pip install -r requirements.txt && python scripts/build_site.py` |
+| Build output directory | `_site` |
+| Environment variable | `PYTHON_VERSION` = `3.12` |
+| Custom domain | `objectrecordprotocol.org` |
+
+`site/_redirects` and `site/_headers` are copied to the site root and read by Cloudflare Pages.
 
 ## Contributing
 

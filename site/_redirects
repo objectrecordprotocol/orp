@@ -1,0 +1,17 @@
+# Cloudflare Pages redirects. https://developers.cloudflare.com/pages/configuration/redirects/
+
+# The ORP extension namespace used by bindings (Listings 11)
+/orp      /spec/listings/#s11  301
+/orp/     /spec/listings/#s11  301
+
+# Links from earlier drafts of the site
+/spec.html      /spec/core/        301
+/listings.html  /spec/listings/    301
+/businesses.html /spec/businesses/ 301
+/spec/core.html       /spec/core/        301
+/spec/listings.html   /spec/listings/    301
+/spec/businesses.html /spec/businesses/  301
+
+# Short links
+/github   https://github.com/objectrecordprotocol/orp  302
+/issues   https://github.com/objectrecordprotocol/orp/issues  302
