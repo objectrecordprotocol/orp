@@ -2,106 +2,327 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://objectrecordprotocol.org/schemas/0.1/manifest.schema.json",
   "title": "ORP manifest",
-  "description": "/.well-known/orp.json. Core 3.10, Listings 3.1, Businesses 9.1. One manifest per service; each role it declares has its own block.",
+  "description": "/.well-known/orp.json. Core 3.10, Listings 3.1, Businesses 9.1. One manifest per service; each role it declares has its own block, and a role's fields never appear at the top level (Listings 3.1 rule 4).",
   "type": "object",
-  "required": ["orp", "publisher", "roles", "updated_at"],
+  "required": [
+    "orp",
+    "publisher",
+    "roles",
+    "updated_at"
+  ],
   "properties": {
-    "orp": { "$ref": "common.schema.json#/$defs/orp_version" },
+    "orp": {
+      "$ref": "common.schema.json#/$defs/orp_version"
+    },
     "publisher": {
       "type": "object",
-      "required": ["name"],
+      "required": [
+        "name"
+      ],
       "properties": {
-        "name": { "type": "string", "minLength": 1 },
-        "business_id": { "$ref": "common.schema.json#/$defs/business_id" },
-        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
-        "business_profile": { "$ref": "common.schema.json#/$defs/url", "description": "Businesses 3.2 rule 2." }
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "business_id": {
+          "$ref": "common.schema.json#/$defs/business_id"
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "business_profile": {
+          "$ref": "common.schema.json#/$defs/url",
+          "description": "Businesses 3.2 rule 2."
+        }
       }
     },
     "roles": {
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": { "enum": ["record_keeper", "writer", "reader", "listing_source", "linker", "index", "business_keeper"] }
+      "items": {
+        "enum": [
+          "record_keeper",
+          "writer",
+          "reader",
+          "listing_source",
+          "linker",
+          "index",
+          "business_keeper"
+        ]
+      }
     },
     "record_keeper": {
       "type": "object",
-      "required": ["resolve", "record", "links"],
+      "required": [
+        "resolve",
+        "record",
+        "links"
+      ],
       "properties": {
-        "resolve": { "$ref": "common.schema.json#/$defs/url" },
-        "record": { "$ref": "common.schema.json#/$defs/url_template" },
-        "links": { "$ref": "common.schema.json#/$defs/url_template" },
-        "public": { "$ref": "common.schema.json#/$defs/url_template" },
-        "events": { "$ref": "common.schema.json#/$defs/url_template" },
-        "export": { "$ref": "common.schema.json#/$defs/url_template" },
-        "object_schemes": { "type": "array", "items": { "type": "string" } },
-        "event_types": { "type": "array", "items": { "type": "string" } },
-        "use_terms": { "$ref": "common.schema.json#/$defs/url" }
+        "resolve": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "record": {
+          "$ref": "common.schema.json#/$defs/url_template"
+        },
+        "links": {
+          "$ref": "common.schema.json#/$defs/url_template"
+        },
+        "public": {
+          "$ref": "common.schema.json#/$defs/url_template"
+        },
+        "events": {
+          "$ref": "common.schema.json#/$defs/url_template"
+        },
+        "export": {
+          "$ref": "common.schema.json#/$defs/url_template"
+        },
+        "object_schemes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "event_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "use_terms": {
+          "$ref": "common.schema.json#/$defs/url"
+        }
       }
     },
     "listing_source": {
       "type": "object",
-      "required": ["feeds"],
+      "required": [
+        "feeds"
+      ],
       "properties": {
         "feeds": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["profile", "url"],
+            "required": [
+              "profile",
+              "url"
+            ],
             "properties": {
-              "profile": { "enum": ["vehicle", "boat", "real_estate", "product", "other"] },
-              "url": { "$ref": "common.schema.json#/$defs/url" },
-              "changes_url": { "$ref": "common.schema.json#/$defs/url" }
+              "profile": {
+                "enum": [
+                  "vehicle",
+                  "boat",
+                  "real_estate",
+                  "product",
+                  "other"
+                ]
+              },
+              "url": {
+                "$ref": "common.schema.json#/$defs/url"
+              },
+              "changes_url": {
+                "$ref": "common.schema.json#/$defs/url"
+              }
             }
           }
         },
-        "search": { "$ref": "common.schema.json#/$defs/url" },
-        "update_interval_min": { "type": "integer", "minimum": 1 },
-        "lang": { "type": "array", "items": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$" } },
+        "search": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "update_interval_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lang": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"
+          }
+        },
         "actions": {
           "description": "Where each declared action is called, Listings 3.1 and 6.",
           "type": "object",
-          "propertyNames": { "$ref": "common.schema.json#/$defs/action" },
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/action"
+          },
           "additionalProperties": {
             "type": "object",
-            "anyOf": [ { "required": ["endpoint"] }, { "required": ["fallback_email"] } ],
+            "anyOf": [
+              {
+                "required": [
+                  "endpoint"
+                ]
+              },
+              {
+                "required": [
+                  "fallback_email"
+                ]
+              }
+            ],
             "properties": {
-              "endpoint": { "$ref": "common.schema.json#/$defs/url" },
-              "fallback_email": { "type": "string", "format": "email" },
-              "requires": { "type": "array", "items": { "type": "string" } },
-              "max_lines": { "type": "integer", "minimum": 1 }
+              "endpoint": {
+                "$ref": "common.schema.json#/$defs/url"
+              },
+              "fallback_email": {
+                "type": "string",
+                "format": "email"
+              },
+              "requires": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "max_lines": {
+                "type": "integer",
+                "minimum": 1
+              }
             }
           }
         },
-        "basket_link": { "$ref": "common.schema.json#/$defs/url_template" },
         "agent_rules": {
           "type": "object",
           "properties": {
-            "store": { "enum": ["session_only", "allowed"] },
-            "attribution": { "enum": ["required", "optional"] }
+            "store": {
+              "enum": [
+                "session_only",
+                "allowed"
+              ]
+            },
+            "attribution": {
+              "enum": [
+                "required",
+                "optional"
+              ]
+            }
+          }
+        },
+        "action_links": {
+          "description": "URL templates per action, Listings 3.1 rule 5. {id} is the listing id; quote_basket takes {items}.",
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "contact_seller",
+              "book",
+              "make_offer",
+              "quote_request",
+              "quote_basket",
+              "ask"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/url_template"
           }
         }
       }
     },
     "business_keeper": {
       "type": "object",
-      "required": ["profile", "lookup"],
+      "required": [
+        "profile",
+        "lookup"
+      ],
       "properties": {
-        "profile": { "$ref": "common.schema.json#/$defs/url_template" },
-        "lookup": { "$ref": "common.schema.json#/$defs/url_template" },
-        "credentials": { "$ref": "common.schema.json#/$defs/url_template" },
-        "events": { "$ref": "common.schema.json#/$defs/url_template" },
-        "verification_methods": { "type": "array", "items": { "type": "string" } },
-        "credential_types": { "type": "array", "items": { "type": "string" } },
-        "use_terms": { "$ref": "common.schema.json#/$defs/url" }
+        "profile": {
+          "$ref": "common.schema.json#/$defs/url_template"
+        },
+        "lookup": {
+          "$ref": "common.schema.json#/$defs/url_template"
+        },
+        "credentials": {
+          "$ref": "common.schema.json#/$defs/url_template"
+        },
+        "events": {
+          "$ref": "common.schema.json#/$defs/url_template"
+        },
+        "verification_methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "credential_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "use_terms": {
+          "$ref": "common.schema.json#/$defs/url"
+        }
       }
     },
-    "contact": { "type": "string" },
-    "updated_at": { "$ref": "common.schema.json#/$defs/datetime" }
+    "contact": {
+      "type": "string"
+    },
+    "updated_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    },
+    "feeds": false,
+    "search": false,
+    "update_interval_min": false,
+    "lang": false,
+    "actions": false,
+    "action_links": false,
+    "agent_rules": false,
+    "resolve": false,
+    "record": false,
+    "profile": false,
+    "lookup": false
   },
   "allOf": [
-    { "if": { "properties": { "roles": { "contains": { "const": "record_keeper" } } } }, "then": { "required": ["record_keeper"] } },
-    { "if": { "properties": { "roles": { "contains": { "const": "listing_source" } } } }, "then": { "required": ["listing_source"] } },
-    { "if": { "properties": { "roles": { "contains": { "const": "business_keeper" } } } }, "then": { "required": ["business_keeper"] } }
+    {
+      "if": {
+        "properties": {
+          "roles": {
+            "contains": {
+              "const": "record_keeper"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "record_keeper"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "roles": {
+            "contains": {
+              "const": "listing_source"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "listing_source"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "roles": {
+            "contains": {
+              "const": "business_keeper"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "business_keeper"
+        ]
+      }
+    }
   ]
 }

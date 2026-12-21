@@ -1,0 +1,66 @@
+{
+  "id": "V-2231",
+  "category": "vehicle",
+  "title": "Example Wagon 2.0 D AWD",
+  "make": "Example",
+  "model": "Wagon",
+  "variant": "2.0 D AWD",
+  "year": 2021,
+  "mileage_km": 64000,
+  "fuel": "diesel_mhev",
+  "transmission": "automatic",
+  "drivetrain": "awd",
+  "power_kw": 145,
+  "service_history": "full",
+  "owners_count": 1,
+  "inspection_valid_until": "2027-05-31",
+  "condition": "used",
+  "condition_grade": "good",
+  "price": {
+    "amount": 32900,
+    "currency": "EUR"
+  },
+  "actions": [
+    "open",
+    "contact_seller",
+    "ask",
+    "book",
+    "make_offer"
+  ],
+  "location": {
+    "region": "FI-11",
+    "municipality": "Tampere",
+    "lau": "837"
+  },
+  "seller": {
+    "type": "dealer",
+    "name": "Example Cars Ltd",
+    "business_id": {
+      "scheme": "FI:YTUNNUS",
+      "value": "1234567-8"
+    }
+  },
+  "source_url": "https://cars.example/used/V-2231",
+  "images": [
+    "https://cars.example/img/V-2231-1.jpg"
+  ],
+  "provenance": {
+    "service_history": {
+      "reliability": "documented",
+      "attested_by": {
+        "role": "professional",
+        "business_id": {
+          "scheme": "FI:YTUNNUS",
+          "value": "1234567-8"
+        }
+      }
+    },
+    "decision_fields_extracted": {
+      "reliability": "derived",
+      "by": "converter.example"
+    }
+  },
+  "updated_at": "2026-12-08T09:00:00+02:00",
+  "status": "for_sale",
+  "_expect": "the field is state; status is not accepted (Listings 5.2)"
+}

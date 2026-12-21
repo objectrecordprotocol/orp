@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://objectrecordprotocol.org/schemas/0.1/search-request.schema.json",
+  "title": "ORP search request",
+  "description": "An index's search, Listings 8.2.",
+  "type": "object",
+  "anyOf": [
+    {
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "required": [
+        "filters"
+      ]
+    }
+  ],
+  "properties": {
+    "query": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": {
+        "description": "A plain value, {in}, {min,max}, {exists}, {near}, or a nested object (Listings 8.2).",
+        "oneOf": [
+          {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "in"
+            ],
+            "properties": {
+              "in": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "minProperties": 1,
+            "properties": {
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "currency": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "exists"
+            ],
+            "properties": {
+              "exists": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "near"
+            ],
+            "properties": {
+              "near": {
+                "type": "object",
+                "required": [
+                  "lat",
+                  "lon",
+                  "km"
+                ],
+                "properties": {
+                  "lat": {
+                    "type": "number"
+                  },
+                  "lon": {
+                    "type": "number"
+                  },
+                  "km": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "in"
+                  ]
+                },
+                {
+                  "required": [
+                    "min"
+                  ]
+                },
+                {
+                  "required": [
+                    "max"
+                  ]
+                },
+                {
+                  "required": [
+                    "exists"
+                  ]
+                },
+                {
+                  "required": [
+                    "near"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "prefer": {
+      "type": "object",
+      "additionalProperties": {
+        "description": "A plain value, {in}, {min,max}, {exists}, {near}, or a nested object (Listings 8.2).",
+        "oneOf": [
+          {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "in"
+            ],
+            "properties": {
+              "in": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "minProperties": 1,
+            "properties": {
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "currency": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "exists"
+            ],
+            "properties": {
+              "exists": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "near"
+            ],
+            "properties": {
+              "near": {
+                "type": "object",
+                "required": [
+                  "lat",
+                  "lon",
+                  "km"
+                ],
+                "properties": {
+                  "lat": {
+                    "type": "number"
+                  },
+                  "lon": {
+                    "type": "number"
+                  },
+                  "km": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "in"
+                  ]
+                },
+                {
+                  "required": [
+                    "min"
+                  ]
+                },
+                {
+                  "required": [
+                    "max"
+                  ]
+                },
+                {
+                  "required": [
+                    "exists"
+                  ]
+                },
+                {
+                  "required": [
+                    "near"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "state": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "for_sale",
+          "silent",
+          "coming_soon",
+          "reserved"
+        ]
+      }
+    },
+    "sort": {
+      "enum": [
+        "relevance",
+        "price_asc",
+        "price_desc",
+        "newest",
+        "price_rating",
+        "distance"
+      ]
+    },
+    "fields": {
+      "enum": [
+        "summary",
+        "full"
+      ]
+    },
+    "explain": {
+      "type": "boolean"
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "cursor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lang": {
+      "type": "string"
+    },
+    "status": false
+  }
+}

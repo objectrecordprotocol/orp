@@ -1,0 +1,75 @@
+{
+  "total": 1,
+  "total_is_estimate": false,
+  "results": [
+    {
+      "id": "orp:fi:example-machines:1669",
+      "category": "product",
+      "title": "Negative air machine H14, 2 100 m³/h",
+      "state": "for_sale",
+      "actions": [
+        "open",
+        "contact_seller",
+        "quote_request"
+      ],
+      "price_status": "on_request",
+      "matches": {
+        "filters": "all",
+        "prefer": {
+          "airflow_m3h": true
+        }
+      },
+      "last_confirmed_at": "2026-12-08T09:00:14Z",
+      "url": "https://index.example/r/orp:fi:example-machines:1669",
+      "source": {
+        "source": "example-machines",
+        "name": "Example Machines Ltd",
+        "source_url": "https://machines.example/products/nam-2100"
+      },
+      "display": {
+        "headline": [
+          "title"
+        ],
+        "subline": [
+          "brand",
+          "filter_class",
+          "airflow_m3h"
+        ],
+        "emphasis": "price",
+        "tags": [
+          "state"
+        ],
+        "required": [
+          "source.name",
+          "url"
+        ]
+      },
+      "action_links": {
+        "contact": "https://index.example/a/orp:fi:example-machines:1669?do=contact",
+        "quote": "https://index.example/a/orp:fi:example-machines:1669?do=quote"
+      }
+    }
+  ],
+  "guide": {
+    "expansions": [
+      {
+        "change": {
+          "remove": "filter_class"
+        },
+        "count": 0,
+        "label": "Any filter class: 0"
+      }
+    ],
+    "next_steps": []
+  },
+  "next_cursor": null,
+  "meta": {
+    "generated_at": "2026-12-08T09:00:15Z",
+    "sources_searched": 13,
+    "sources_unavailable": [],
+    "duplicates_merged": 0,
+    "ranking_version": "2026-12-01",
+    "took_ms": 84
+  },
+  "_expect": "an expansion that gives 0 results is never offered (Listings 8.4)"
+}

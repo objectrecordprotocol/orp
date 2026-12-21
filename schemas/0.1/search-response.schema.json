@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://objectrecordprotocol.org/schemas/0.1/search-response.schema.json",
+  "title": "ORP search response",
+  "description": "An index's search response, Listings 8.3–8.5. Zero results is not an error.",
+  "type": "object",
+  "required": [
+    "total",
+    "total_is_estimate",
+    "results",
+    "guide",
+    "next_cursor",
+    "meta"
+  ],
+  "properties": {
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total_is_estimate": {
+      "type": "boolean"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/result"
+      }
+    },
+    "guide": {
+      "$ref": "#/$defs/guide"
+    },
+    "next_cursor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "generated_at",
+        "sources_searched",
+        "sources_unavailable",
+        "ranking_version"
+      ],
+      "properties": {
+        "generated_at": {
+          "$ref": "common.schema.json#/$defs/datetime"
+        },
+        "sources_searched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sources_unavailable": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "duplicates_merged": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ranking_version": {
+          "type": "string"
+        },
+        "took_ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "$defs": {
+    "guide": {
+      "type": "object",
+      "required": [
+        "next_steps"
+      ],
+      "properties": {
+        "interpreted_as": {
+          "type": "object",
+          "properties": {
+            "filters": {
+              "type": "object"
+            },
+            "prefer": {
+              "type": "object"
+            },
+            "corrections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "from",
+                  "to",
+                  "reason"
+                ],
+                "properties": {
+                  "from": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "unparsed": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "refinements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "options"
+            ],
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "value",
+                    "count"
+                  ],
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "label": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "expansions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "change",
+              "count",
+              "label"
+            ],
+            "properties": {
+              "change": {
+                "type": "object"
+              },
+              "count": {
+                "type": "integer",
+                "exclusiveMinimum": 0
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "nearest": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "misses"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "misses": {
+                "type": "object",
+                "required": [
+                  "field"
+                ],
+                "properties": {
+                  "field": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "share"
+            ],
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "share": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "tool": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "price_context": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "next_steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "tool",
+              "reason"
+            ],
+            "properties": {
+              "tool": {
+                "type": "string"
+              },
+              "reason": {
+                "enum": [
+                  "no_results_watch",
+                  "few_results_watch",
+                  "decision_field_missing",
+                  "strong_match",
+                  "compare",
+                  "check_reason",
+                  "price_question"
+                ]
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "display": {
+      "type": "object",
+      "required": [
+        "headline",
+        "required"
+      ],
+      "properties": {
+        "headline": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subline": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "emphasis": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "image": {
+          "type": "string"
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "contains": {
+            "const": "url"
+          }
+        },
+        "price_rating_note": {
+          "type": "string"
+        }
+      }
+    },
+    "result": {
+      "description": "A search result: listing fields (all of them with fields: full), and the index's own fields. Listings 8.3.",
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "title",
+        "state",
+        "actions",
+        "last_confirmed_at",
+        "url",
+        "source",
+        "display"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^orp:[a-z]{2}:[^:]+:.+$"
+        },
+        "category": {
+          "enum": [
+            "vehicle",
+            "boat",
+            "real_estate",
+            "product",
+            "other"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "for_sale",
+            "silent",
+            "coming_soon",
+            "reserved"
+          ]
+        },
+        "actions": {
+          "$ref": "common.schema.json#/$defs/actions"
+        },
+        "matches": {
+          "type": "object",
+          "properties": {
+            "filters": {
+              "type": "string"
+            },
+            "prefer": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "last_confirmed_at": {
+          "$ref": "common.schema.json#/$defs/datetime"
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "source",
+            "source_url"
+          ],
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "source_url": {
+              "$ref": "common.schema.json#/$defs/url"
+            }
+          }
+        },
+        "display": {
+          "$ref": "#/$defs/display"
+        },
+        "action_links": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/url"
+          }
+        },
+        "status": false,
+        "object_id": false,
+        "object_ids": false
+      }
+    }
+  }
+}

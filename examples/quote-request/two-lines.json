@@ -3,13 +3,14 @@
   "request_id": "qr_01JEXAMPLE",
   "lines": [
     {
-      "sku": "NAM-2100",
-      "qty": 1,
-      "note": ""
+      "listing_id": "1669",
+      "qty": 1
     },
     {
       "sku": "H14-2100",
-      "qty": 2
+      "qty": 2,
+      "unit": "pack",
+      "note": "2 packs of filters"
     }
   ],
   "buyer": {

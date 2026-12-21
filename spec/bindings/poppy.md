@@ -86,7 +86,7 @@ An agent that knows ORP reads this entry to find the seller's feed and to know t
 | `modules` | no | ORP modules the seller publishes, e.g. `["listings"]` or `["listings", "records"]` |
 | `profiles` | no | Listing profiles in the feed (Listings 5.3), e.g. `["vehicle"]`, `["real_estate"]`, `["boat", "product"]`, so that an agent knows what the seller sells before it reads the feed |
 | `actions` | no | Listing actions the door performs (`contact_seller`, `book`, later `quote_request`). Absent: read only |
-| `action_links` | no | The same actions as links a buyer opens and sends themselves, for agents that do not use the door: a URL template per action, `{id}` being the listing's id. `quote_basket` takes `{items}`, several listing ids with quantities in one quote request (Listings 6.5) |
+| `action_links` | no | The same as the manifest's `listing_source.action_links` (Listings 3.1 rule 5), repeated here for agents that read only `poppy.json`. The actions as links a buyer opens and sends themselves, for agents that do not use the door: a URL template per action, `{id}` being the listing's id. `quote_basket` takes `{items}`, several listing ids with quantities in one quote request (Listings 6.5) |
 
 The extension carries no conversation content in v0.1, so it publishes no JSON Schema for message content (Poppy requires one only for that). The entry itself is checked by `schemas/0.1/poppy-extension.schema.json`.
 

@@ -1,0 +1,25 @@
+{
+  "query": "negative air machine H14 for asbestos work, Tampere",
+  "filters": {
+    "category": "product",
+    "filter_class": "H14",
+    "price": {
+      "max": 5000,
+      "currency": "EUR"
+    }
+  },
+  "prefer": {
+    "airflow_m3h": {
+      "min": 2000
+    }
+  },
+  "state": [
+    "for_sale",
+    "coming_soon"
+  ],
+  "sort": "relevance",
+  "fields": "summary",
+  "limit": 20,
+  "cursor": null,
+  "lang": "en"
+}

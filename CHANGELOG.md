@@ -20,6 +20,10 @@ First public draft: Core and Records, Listings, and Businesses.
 ### Aligned with implemented decisions
 
 - Listings 5.1 and 5.3, from the implemented validator: images may carry `role` and `alt`; `attributes` and `color` (`base` from a colour list, `name` in the seller's words); `service_history` adds `stated`; `vehicle_type`, with light vehicles exempt from the `mileage_km` and `fuel` minimum; the boat minimum is `make`, `model` and `year`, with `boat_type`, `hull_material` and `engines` defined; `renovations_statement` for real estate; a public price of 0 is rejected. Schema and examples updated.
+- Listings 5.2: the field is `state` only; the `status` alias is removed. A listing that lists an action its state does not allow is invalid; an index drops the action (Core 3.6 rule 3).
+- Listings 6.5: one quote request shape. Lines name a product by `listing_id` or `sku`, with `qty` as a number, an optional `unit` and the buyer's words in `note`; one seller per request; new codes `unknown_listing` and `other_seller`. The MCP binding delivers `contact_seller` with `lines` in this shape.
+- Listings 8.2–8.5, from the implemented index: `fields`, `explain` and the `price_rating` sort; the parts of `guide` defined (`refinements` with `options`, `nearest` with `misses`, `missing` with `share` and `tool`); `display.price_rating_note`; `meta.took_ms`. New schemas `search-request` and `search-response`.
+- Listings 3.1: one block per role is now a rule (rule 4); a listing source's fields never appear at the top level of the manifest. `action_links` (URL templates per action, including `quote_basket`) replaces `basket_link` (rule 5, 6.5).
 
 ### Changed (editorial, no change to the protocol)
 

@@ -43,7 +43,7 @@ Search listings. An index searches across its sources; a seller's door only the 
 | `query` | string, at most 500 characters | Listings 8.2 `query` |
 | `filters` | object | Hard filters, Listings 8.2. A listing that does not state a field fails a hard filter, so wishes go in `prefer` |
 | `prefer` | object | Soft preferences, Listings 8.2 |
-| `state` | array of `for_sale`, `silent`, `coming_soon`, `reserved` | Listings 8.2 `state`. A server MUST also accept `status` as an alias (Listings 5.2) |
+| `state` | array of `for_sale`, `silent`, `coming_soon`, `reserved` | Listings 8.2 `state` |
 | `sort` | `relevance`, `price_asc`, `price_desc`, `newest` (and `distance` with a `near` filter) | Listings 8.2 |
 | `limit` | integer, 1–50 | |
 | `cursor` | string | |
@@ -89,7 +89,7 @@ A message or a request to be contacted, sent with the buyer's details to the sel
 | `buyer` | `{ name, email?, phone? }`, name and one of email or phone required | Lead `buyer` |
 | `message` | string, at most 2 000 characters | Lead `message` |
 | `consent` | boolean | Section 5 |
-| `lines` | 1–30 `{ listing_id, qty, note? }` | A quote request for several products of the same seller (section 3.6) |
+| `lines` | 1–30 `{ listing_id, qty, unit?, note? }` | A quote request for several products of the same seller (section 3.6) |
 
 **Result:** `{ "lead_id", "status" }` (section 3.7).
 
@@ -109,11 +109,11 @@ A request for a viewing (homes) or a test drive (vehicles), when the listing's `
 
 ### 3.6 Quote requests
 
-A buyer who wants prices for several products of one seller sends one request, not one per product: `contact_seller` with `lines`, each line a listing whose `actions` include `quote_request`, with the quantity in the buyer's words (`"1 pallet"`, `"2 boxes"`) and an optional note.
+A buyer who wants prices for several products of one seller sends one request, not one per product: `contact_seller` with `lines`, each line a listing whose `actions` include `quote_request`, with `qty` as a number, `unit` for what it counts when it is not the listing's own unit (`pallet`, `box`), and the buyer's own words in `note`. An agent turns "one pallet of each" into `qty: 1, unit: "pallet"`.
 
 1. **One seller per call.** Every line MUST be a listing of the same seller. For several sellers, one call each (Listings 6.1 rule 3).
 2. **No prices.** A quote request never contains prices (Listings 6.5).
-3. **Delivery.** The server delivers it to the seller as a quote request of Listings 6.5, with each line's `sku` from the listing, to the source's `quote_request` endpoint, or as a structured message to its `fallback_email` (Listings 6.1 rule 5).
+3. **Delivery.** The server delivers it to the seller as the quote request of Listings 6.5, with each line's `listing_id` and `sku`, to the source's `quote_request` endpoint, or as a structured message to its `fallback_email` (Listings 6.1 rule 5).
 4. A line that is not the same seller's, or not quotable, fails the whole call with `400` and `issues` (`other_seller`, `not_quotable`, `unknown_listing`), and nothing is sent.
 
 ### 3.7 What a contact or booking returns

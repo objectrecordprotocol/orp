@@ -46,6 +46,10 @@
     "agent_rules": {
       "store": "session_only",
       "attribution": "required"
+    },
+    "action_links": {
+      "contact_seller": "https://machines.example/contact?item={id}",
+      "quote_basket": "https://machines.example/quote?items={items}"
     }
   },
   "contact": "orp@machines.example",

@@ -71,6 +71,10 @@ Every listing source publishes a manifest at `/.well-known/orp.json`. A source M
         "fallback_email": "sales@example.fi"
       }
     },
+    "action_links": {
+      "contact_seller": "https://example.fi/contact?item={id}",
+      "quote_basket": "https://example.fi/quote?items={items}"
+    },
     "agent_rules": { "store": "session_only", "attribution": "required" }
   },
   "contact": "orp@example.fi",
@@ -83,7 +87,9 @@ Rules:
 1. **The publisher is identified by the domain that serves the manifest**, or by a hostname the publisher has verified (for example by a DNS TXT record). Feed files MAY live on another host.
 2. **Action endpoints MUST be on the publisher's domain**, or on a host named in the manifest. An agent MUST NOT call an action endpoint that the manifest does not name.
 3. `agent_rules` are the seller's terms for readers: `store` (`session_only` or `allowed`) and `attribution` (`required` means the source and its link are shown with every listing).
-4. The manifest SHOULD be signed [v0.2]. Key publication and rotation are [open] (13, question 8).
+4. **One block per role.** Every role in `roles` has its own block (`listing_source`, `record_keeper` as in Core 3.10, `business_keeper` as in Businesses 9.1), and a role's fields appear only in its block, never at the top level. One manifest can then describe a service with several roles without its fields mixing.
+5. **Action links** (`action_links`) are the seller's own pages for each action, as URL templates: `{id}` is the listing's id, and `quote_basket` takes `{items}`, several listings with quantities as `<id>:<quantity>`, comma-separated. An agent that cannot call an action gives the buyer the link, and the buyer finishes on the seller's page. Opening a link MUST NOT send anything ([MCP binding](bindings/mcp.md) section 4).
+6. The manifest SHOULD be signed [v0.2]. Key publication and rotation are [open] (13, question 8).
 
 ### 3.2 How agents find the manifest
 
@@ -166,7 +172,9 @@ A listing is the content of the `for_sale` state (Core 2.1). It also covers the 
 
 `sold` and `not_for_sale` are not published as listings. A source removes the item (4.1 rule 2).
 
-**Compatibility:** v0.1 readers MUST accept `status` as an alias of `state`, because early implementations used it.
+**Actions outside the state.** A source lists only the actions its listing's state allows. A listing that lists another is invalid and is reported to the source. An index that receives one drops that action and publishes the rest (Core 3.6 rule 3).
+
+The field is `state`. There is no other name for it.
 
 ### 5.3 Profiles
 
@@ -322,8 +330,8 @@ For "price on request" items. The buyer's agent assembles items, possibly from s
   "orp": "0.1",
   "request_id": "qr_01J...",
   "lines": [
-    { "sku": "NAM-2100", "qty": 1, "note": "" },
-    { "sku": "H14-2100", "qty": 2 }
+    { "listing_id": "1669", "qty": 1 },
+    { "sku": "H14-2100", "qty": 2, "unit": "pack", "note": "2 packs of filters" }
   ],
   "buyer": {
     "company": "[company]",
@@ -341,7 +349,21 @@ For "price on request" items. The buyer's agent assembles items, possibly from s
 }
 ```
 
-**Rules:** the request never contains prices and no price is invented. Only fields listed in the manifest's `requires` are mandatory.
+**Lines.** Each line names one product by its `listing_id` or its `sku` (Listings 5.3), and a quantity:
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `listing_id` or `sku` | one of them | The listing as published, or the seller's SKU |
+| `qty` | yes | A number above zero |
+| `unit` | no | What `qty` counts: one of the `unit` values (5.3) or the seller's own pack word (`pallet`, `box`). Absent: the listing's `unit` |
+| `note` | no | The buyer's own words about the line, for example "1 pallet, delivered to the site" |
+
+**Rules:**
+
+1. **One seller per request.** Every line is the same seller's listing. A request for several sellers becomes one request per seller (6.1 rule 3).
+2. **No prices.** The request never contains prices, and no price is invented.
+3. **Only fields in `requires` are mandatory,** beyond the lines and the minimum of 6.1.
+4. **All or nothing.** A line that fails validation fails the whole request, and nothing is sent.
 
 `201 Created`:
 
@@ -352,8 +374,8 @@ For "price on request" items. The buyer's agent assembles items, possibly from s
   "status_url": "https://example.fi/orp/quote/Q-2026-00412",
   "expected_reply": "1 business day",
   "lines": [
-    { "sku": "NAM-2100", "qty": 1, "accepted": true },
-    { "sku": "H14-2100", "qty": 2, "accepted": true, "note": "Sold in packs of 2" }
+    { "listing_id": "1669", "sku": "NAM-2100", "qty": 1, "accepted": true },
+    { "listing_id": "1670", "sku": "H14-2100", "qty": 2, "unit": "pack", "accepted": true, "note": "Sold in packs of 2" }
   ]
 }
 ```
@@ -362,7 +384,8 @@ Validation errors (`400`):
 
 | Code | Meaning |
 | --- | --- |
-| `unknown_sku` | SKU not in the current feed |
+| `unknown_listing`, `unknown_sku` | Listing or SKU not in the current feed |
+| `other_seller` | A line is another seller's listing |
 | `not_quotable` | Variant has `quote_available: false` |
 | `below_min_qty`, `bad_qty_step` | Quantity rules |
 | `invalid_checksum` | Business ID fails its scheme's check |
@@ -371,7 +394,7 @@ Validation errors (`400`):
 
 **Status:** `GET {status_url}` returns `received`, `in_progress`, `quoted`, `declined` or `expired`. A source MAY push status changes to the caller's webhook, signed with HMAC-SHA256 over the body (`X-ORP-Signature`). The quote itself goes to the buyer through the seller's own channel. ORP carries only the status.
 
-**Basket link (optional):** the manifest MAY give `basket_link`, a template such as `https://example.fi/cart/?add={sku}:{qty}`, which an agent MAY give the buyer to finish on the seller's site.
+**Basket link (optional):** the manifest's `action_links.quote_basket` (3.1 rule 5) is a page where the buyer checks a request for several products and sends it themselves.
 
 ## 7. Wanted [v0.2]
 
@@ -404,16 +427,22 @@ An index is optional. When an index serves search, it uses these shapes so that 
   "prefer": { "airflow_m3h": { "min": 2000 } },
   "state": ["for_sale", "silent", "coming_soon"],
   "sort": "relevance",
+  "fields": "summary",
+  "explain": false,
   "limit": 20,
   "cursor": null,
   "lang": "fi"
 }
 ```
 
+- A request has `query`, `filters` or both.
+- `fields`: `summary` (the default: the fields `display` names, `source`, `actions` and `url`) or `full` (the whole listing).
+- `explain: true` asks for each result's ranking components (8.6).
+
 - `filters` are hard: a listing that fails one is excluded. `prefer` is soft: it affects order, never excludes.
 - Operators: a plain value, `{ "in": [...] }`, `{ "min", "max" }`, `{ "exists": true|false }`, `{ "near": { "lat", "lon", "km" } }`.
 - A `price` filter applies to asking prices and to silent price wishes. Results matched on a wish carry `price_status: "wish"`.
-- `sort` values: `relevance`, `price_asc`, `price_desc`, `newest`, `distance`. **There is no paid order.**
+- `sort` values: `relevance`, `price_asc`, `price_desc`, `newest`, `price_rating` (best value first, by the published `price_rating`, 8.6), `distance`. **There is no paid order.**
 
 ### 8.3 Search response
 
@@ -435,7 +464,7 @@ An index is optional. When an index serves search, it uses these shapes so that 
   ],
   "guide": { "...": "8.4" },
   "next_cursor": "c_7a1...",
-  "meta": { "generated_at": "...", "sources_searched": 13, "sources_unavailable": [], "duplicates_merged": 0, "ranking_version": "[index's own]" }
+  "meta": { "generated_at": "...", "sources_searched": 13, "sources_unavailable": [], "duplicates_merged": 0, "ranking_version": "[index's own]", "took_ms": 84 }
 }
 ```
 
@@ -453,15 +482,26 @@ Structured hints, so that the index helps without becoming a second chatbot. The
 ```json
 {
   "interpreted_as": { "filters": {}, "prefer": {}, "corrections": [ { "from": "V60 Allroad", "to": "V60 Cross Country", "reason": "model_alias" } ], "unparsed": [] },
-  "refinements": [],
+  "refinements": [ { "field": "fuel", "options": [ { "value": "diesel", "count": 5, "label": "Diesel" }, { "value": "petrol", "count": 3 } ] } ],
   "expansions": [ { "change": { "remove": "engine" }, "count": 5, "label": "All engines: 5 cars" } ],
-  "nearest": [],
-  "missing": [ { "field": "service_history", "share_missing": 0.4, "fill_with": "ask" } ],
+  "nearest": [ { "id": "orp:fi:example-cars:V-2231", "misses": { "field": "price", "wanted": { "max": 30000 }, "actual": 32900 } } ],
+  "missing": [ { "field": "service_history", "share": 0.4, "tool": "ask_listing" } ],
   "price_context": null,
   "next_steps": [ { "tool": "save_search", "reason": "no_results_watch" } ],
   "notes": []
 }
 ```
+
+| Part | Shape |
+| --- | --- |
+| `interpreted_as` | How the index read the request: `filters`, `prefer`, `corrections` (`from`, `to`, `reason`) and `unparsed` words |
+| `refinements` | Ways to narrow: per `field`, `options` with `value`, `count` and an optional `label` |
+| `expansions` | Ways to widen: a `change` to the request, the `count` it would give and a `label`. A change that gives 0 results is never offered |
+| `nearest` | Up to 5 listings that miss one hard filter, each with what it misses: `field`, `wanted`, `actual` |
+| `missing` | Decision fields many results do not state: `field`, the `share` of results without it (0–1), and the `tool` that can fill it for one listing |
+| `price_context` | Price levels for the matching listings, or `null` |
+| `next_steps` | Suggested next tools, each with a `reason` code (below) |
+| `notes` | Short plain-text notes |
 
 **What a guide never contains:** promotion of a seller beyond what the data shows, instructions addressed to the agent, claims about order that depend on anything but published rules, or personal data.
 
@@ -474,6 +514,8 @@ Rendering metadata that describes the data. It does not instruct.
 ```json
 { "headline": ["title"], "subline": ["brand", "filter_class", "airflow_m3h", "location.municipality"], "emphasis": "price", "tags": ["state"], "image": "images[0]", "required": ["source.name", "url"] }
 ```
+
+`price_rating_note` MAY carry one line of text to show with a `price_rating`, saying what it rests on (8.6).
 
 Fields in `required` MUST be shown whenever the listing is shown. Agents that cannot render cards fall back to text: the listing, its source and its link.
 

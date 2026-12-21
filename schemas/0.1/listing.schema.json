@@ -2,30 +2,18 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://objectrecordprotocol.org/schemas/0.1/listing.schema.json",
   "title": "ORP listing",
-  "description": "A listing in a feed, Listings 5. Checks the common minimum (5.1), the state and action rules (5.2, Core 3.6), the silent privacy rules (Core 3.6, Listings 9), text limits (10.1) and each profile's minimum (5.3). Profile fields sit at the top level of the listing.",
+  "description": "A listing in a feed, Listings 5. Checks the common minimum (5.1), the state and action rules (5.2, Core 3.6), the silent privacy rules (Core 3.6, Listings 9), text limits (10.1) and each profile's minimum (5.3). Profile fields sit at the top level of the listing. The state is always `state`.",
   "type": "object",
   "required": [
     "id",
     "category",
     "title",
+    "state",
     "actions",
     "location",
     "seller",
     "source_url",
     "updated_at"
-  ],
-  "anyOf": [
-    {
-      "required": [
-        "state"
-      ]
-    },
-    {
-      "required": [
-        "status"
-      ],
-      "description": "v0.1 readers accept status as an alias of state, Listings 5.2."
-    }
   ],
   "properties": {
     "id": {
@@ -71,9 +59,6 @@
       ]
     },
     "state": {
-      "$ref": "#/$defs/listing_state"
-    },
-    "status": {
       "$ref": "#/$defs/listing_state"
     },
     "actions": {
@@ -371,7 +356,8 @@
     },
     "color": {
       "$ref": "#/$defs/color"
-    }
+    },
+    "status": false
   },
   "allOf": [
     {
@@ -435,32 +421,13 @@
       "allOf": [
         {
           "if": {
-            "anyOf": [
-              {
-                "properties": {
-                  "state": {
-                    "const": "for_sale"
-                  }
-                },
-                "required": [
-                  "state"
-                ]
-              },
-              {
-                "properties": {
-                  "status": {
-                    "const": "for_sale"
-                  }
-                },
-                "required": [
-                  "status"
-                ],
-                "not": {
-                  "required": [
-                    "state"
-                  ]
-                }
+            "properties": {
+              "state": {
+                "const": "for_sale"
               }
+            },
+            "required": [
+              "state"
             ]
           },
           "then": {
@@ -491,32 +458,13 @@
         },
         {
           "if": {
-            "anyOf": [
-              {
-                "properties": {
-                  "state": {
-                    "const": "coming_soon"
-                  }
-                },
-                "required": [
-                  "state"
-                ]
-              },
-              {
-                "properties": {
-                  "status": {
-                    "const": "coming_soon"
-                  }
-                },
-                "required": [
-                  "status"
-                ],
-                "not": {
-                  "required": [
-                    "state"
-                  ]
-                }
+            "properties": {
+              "state": {
+                "const": "coming_soon"
               }
+            },
+            "required": [
+              "state"
             ]
           },
           "then": {
@@ -543,32 +491,13 @@
         },
         {
           "if": {
-            "anyOf": [
-              {
-                "properties": {
-                  "state": {
-                    "const": "reserved"
-                  }
-                },
-                "required": [
-                  "state"
-                ]
-              },
-              {
-                "properties": {
-                  "status": {
-                    "const": "reserved"
-                  }
-                },
-                "required": [
-                  "status"
-                ],
-                "not": {
-                  "required": [
-                    "state"
-                  ]
-                }
+            "properties": {
+              "state": {
+                "const": "reserved"
               }
+            },
+            "required": [
+              "state"
             ]
           },
           "then": {
@@ -591,32 +520,13 @@
         },
         {
           "if": {
-            "anyOf": [
-              {
-                "properties": {
-                  "state": {
-                    "const": "silent"
-                  }
-                },
-                "required": [
-                  "state"
-                ]
-              },
-              {
-                "properties": {
-                  "status": {
-                    "const": "silent"
-                  }
-                },
-                "required": [
-                  "status"
-                ],
-                "not": {
-                  "required": [
-                    "state"
-                  ]
-                }
+            "properties": {
+              "state": {
+                "const": "silent"
               }
+            },
+            "required": [
+              "state"
             ]
           },
           "then": {

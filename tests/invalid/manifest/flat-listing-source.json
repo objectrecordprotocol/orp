@@ -1,0 +1,18 @@
+{
+  "orp": "0.1",
+  "publisher": {
+    "name": "Example Cars Ltd"
+  },
+  "feeds": [
+    {
+      "profile": "vehicle",
+      "url": "https://cars.example/orp/items.json"
+    }
+  ],
+  "lang": "fi",
+  "agent_rules": {
+    "store": "session_only"
+  },
+  "updated_at": "2026-12-08T09:00:00+02:00",
+  "_expect": "a listing source's fields belong in its listing_source block, with roles (Listings 3.1 rule 4)"
+}
