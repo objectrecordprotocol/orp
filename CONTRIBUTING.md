@@ -27,15 +27,41 @@ Also:
 - Examples use fictional names and the `.example` domains.
 - Cross-references use the module name and section number: "Core 3.6", "Listings 10".
 
-## Before you open a pull request
+## Working on the repository
+
+| Folder | What it holds |
+| --- | --- |
+| `spec/` | The modules (`core.md`, `listings.md`, `businesses.md`) and the bindings (`spec/bindings/`) |
+| `schemas/0.1/` | JSON Schemas. Each schema's `$id` is its published URL |
+| `examples/<schema>/` | Files that must validate against `schemas/0.1/<schema>.schema.json` |
+| `tests/invalid/<schema>/` | Files that must be rejected. Each names the rule it breaks in `_expect` |
+| `site/` | The landing page (`index.html`), the template for specification pages (`page.html`), `llms.txt` and other files copied to the site root |
+| `scripts/` | `validate.py` and `build_site.py` |
+
+Setup, with Python 3.12:
 
 ```sh
 pip install -r requirements.txt
-python scripts/validate.py
-python scripts/build_site.py
 ```
 
-Both must succeed. CI runs the same steps.
+**Validate** the schemas, every example and every negative test:
+
+```sh
+python scripts/validate.py
+```
+
+A change to a shape that passes between services updates the schema, adds or adjusts an example, and adds a negative test for a rule that can be broken.
+
+**Build and preview the site:**
+
+```sh
+python scripts/build_site.py                      # builds _site/
+python -m http.server 8000 --directory _site      # preview at http://localhost:8000
+```
+
+Each `spec/*.md` becomes `/spec/<name>/` and each `spec/bindings/*.md` becomes `/bindings/<name>/`. A new module or binding is added to the lists at the top of `scripts/build_site.py`. References such as "Core 3.6" and "(4.4)" become links when the section exists.
+
+**Before you open a pull request,** both `validate.py` and `build_site.py` must succeed. CI runs the same steps on every pull request, and every push to `main` publishes the site.
 
 ## Licence of contributions
 

@@ -19,28 +19,22 @@ Read Core first. Each section is marked **[v0.1]** (being tested in implementati
 
 ## Schemas and examples
 
-[`schemas/0.1/`](schemas/0.1/) has a JSON Schema (draft 2020-12) for every shape that passes between services: manifest, feed, listing, event, record read, resolve, link status, public skeleton, lead, quote request and business profile. They are served at `https://objectrecordprotocol.org/schemas/0.1/<name>.schema.json`, which is also each schema's `$id`.
+[`schemas/0.1/`](schemas/0.1/) has a JSON Schema (draft 2020-12) for every shape that passes between services: manifest, feed, listing, search request and response, lead, quote request, record read, events, resolve, link status, public skeleton, business profile, and the Poppy extension entry. They are served at `https://objectrecordprotocol.org/schemas/0.1/<name>.schema.json`, which is also each schema's `$id`.
 
 The schemas check what a machine can check: required fields, value lists, the actions allowed in each state, the privacy rules for silent listings, and that object identifiers never appear where they must not. Where a schema and the specification differ, the specification is normative and the schema is a bug.
 
 [`examples/<schema>/`](examples/) has valid examples for each schema, and [`tests/invalid/<schema>/`](tests/invalid/) has examples that must be rejected, each with the rule it breaks in `_expect`.
 
+To check your own file against a schema:
+
 ```sh
 pip install -r requirements.txt
-python scripts/validate.py                        # all schemas, examples and negative tests
-python scripts/validate.py listing my-item.json   # one file against one schema
+python scripts/validate.py listing my-item.json
 ```
 
 ## Website
 
-`site/index.html` is the landing page and `site/page.html` the template for the specification pages.
-
-```sh
-python scripts/build_site.py                      # builds _site/
-python -m http.server 8000 --directory _site      # preview at http://localhost:8000
-```
-
-Every push to `main` validates, builds and publishes the site to GitHub Pages (`.github/workflows/site.yml`).
+The specification, schemas and examples are published from this repository at [objectrecordprotocol.org](https://objectrecordprotocol.org) on every push to `main`. How to build and preview the site locally is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contributing
 
