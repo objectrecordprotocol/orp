@@ -32,6 +32,7 @@ Also:
 | Folder | What it holds |
 | --- | --- |
 | `spec/` | The modules (`core.md`, `listings.md`, `businesses.md`) and the bindings (`spec/bindings/`) |
+| `docs/` | Background, such as the manifesto. Not normative |
 | `schemas/0.1/` | JSON Schemas. Each schema's `$id` is its published URL |
 | `examples/<schema>/` | Files that must validate against `schemas/0.1/<schema>.schema.json` |
 | `tests/invalid/<schema>/` | Files that must be rejected. Each names the rule it breaks in `_expect` |
@@ -59,7 +60,7 @@ python scripts/build_site.py                      # builds _site/
 python -m http.server 8000 --directory _site      # preview at http://localhost:8000
 ```
 
-Each `spec/*.md` becomes `/spec/<name>/` and each `spec/bindings/*.md` becomes `/bindings/<name>/`. A new module or binding is added to the lists at the top of `scripts/build_site.py`. References such as "Core 3.6" and "(4.4)" become links when the section exists.
+Each `spec/*.md` becomes `/spec/<name>/`, each `spec/bindings/*.md` `/bindings/<name>/`, and the background documents in `docs/` get the folders listed in `scripts/build_site.py`. A new module, binding or background document is added to the lists at the top of that script. Links between documents are written as relative `.md` links with GitHub's heading anchors, and work both on GitHub and on the site. References such as "Core 3.6" and "(4.4)" become links when the section exists.
 
 **Before you open a pull request,** both `validate.py` and `build_site.py` must succeed. CI runs the same steps on every pull request, and every push to `main` publishes the site.
 

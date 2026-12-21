@@ -7,6 +7,7 @@ becomes /bindings/<name>/. The schemas are served at /schemas/0.1/ (their $id UR
 """
 import html
 import json
+import posixpath
 import re
 import shutil
 from pathlib import Path
@@ -33,9 +34,15 @@ BINDINGS = [
 ]
 MODULE_NAMES = {"Core": "core", "Listings": "listings", "Businesses": "businesses"}
 
+# Background documents: key, source, published folder, label, description.
+BACKGROUND = [
+    ("manifesto", "docs/manifesto.md", "about/manifesto/", "Manifesto", "Why ORP exists: the object, its record and its state, and the principles the protocol will not break."),
+]
+
 # Every rendered document: key -> (source file, published folder, label, description).
 DOCS = {key: (f"spec/{key}.md", f"spec/{key}/", label, desc) for key, label, desc in SPECS}
 DOCS.update({key: (f"spec/bindings/{key}.md", f"bindings/{key}/", label, desc) for key, label, desc in BINDINGS})
+DOCS.update({key: (src, folder, label, desc) for key, src, folder, label, desc in BACKGROUND})
 DOC_BY_SOURCE = {src: key for key, (src, *_rest) in DOCS.items()}
 
 SECTION = re.compile(r"^((?:\d+[a-z]?)(?:\.\d+)*)\.?\s")
@@ -52,15 +59,33 @@ def section_id(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
+def github_slug(text):
+    """The anchor GitHub gives a Markdown heading, so that links written for GitHub also work on the site."""
+    return re.sub(r"\s", "-", re.sub(r"[^\w\s-]", "", text.strip().lower()))
+
+
+def heading_anchors(src):
+    """GitHub anchor -> this site's section id, for every heading in a document."""
+    plain = lambda h: re.sub(r"[`*_]|\[([^\]]*)\]\([^)]*\)", lambda m: m.group(1) or "", h)
+    return {github_slug(plain(h)): section_id(plain(h)) for h in re.findall(r"^#{1,4} (.+)$", src, flags=re.M)}
+
+
+ANCHORS = {}
+
+
 def render_markdown(name, src):
     """Links to other documents' .md files become links to their pages. Every page sits two folders deep."""
-    here = Path(DOCS[name][0]).parent
+    here = posixpath.dirname(DOCS[name][0])
 
     def doc_link(m):
-        target = re.sub(r"[^/]+/\.\./", "", (here / m.group(1)).as_posix())
-        key = DOC_BY_SOURCE.get(target)
-        return f"(../../{DOCS[key][1]}{m.group(2) or ''})" if key else m.group(0)
-    src = re.sub(r"\(((?:\.\./)?[\w/-]+\.md)(#[^)]*)?\)", doc_link, src)
+        key = DOC_BY_SOURCE.get(posixpath.normpath(posixpath.join(here, m.group(1))))
+        if not key:
+            return m.group(0)
+        frag = m.group(2) or ""
+        if frag:
+            frag = "#" + ANCHORS.get(key, {}).get(frag[1:], frag[1:])
+        return f"(../../{DOCS[key][1]}{frag})"
+    src = re.sub(r"\(((?:\.\./)*[\w/-]+\.md)(#[^)]*)?\)", doc_link, src)
     md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"])
     body = md.convert(src)
 
@@ -138,6 +163,9 @@ def build():
     for child in OUT.iterdir():
         shutil.rmtree(child) if child.is_dir() else child.unlink()
 
+    for key, (source, *_rest) in DOCS.items():
+        ANCHORS[key] = heading_anchors((ROOT / source).read_text(encoding="utf-8"))
+
     rendered, ids_by_spec = {}, {}
     for key, (source, *_rest) in DOCS.items():
         src = (ROOT / source).read_text(encoding="utf-8")
@@ -162,6 +190,8 @@ def build():
         out.write_text(page(f"ORP {label} v0.1", desc, content, key, "../../"), encoding="utf-8")
         shutil.copy(ROOT / source, OUT / (folder.rstrip("/") + ".md"))
 
+    background_rows = "".join(
+        f'<li><a href="../{folder}">{label}</a> <span>{desc}</span></li>' for key, src, folder, label, desc in BACKGROUND)
     binding_rows = "".join(
         f'<li><a href="../bindings/{key}/">{label}</a> <span>{desc}</span></li>' for key, label, desc in BINDINGS)
     cards = "".join(
@@ -175,6 +205,8 @@ def build():
   <h1>Object Record Protocol</h1>
   <p class="sub">ORP is specified as a small Core and modules built on it. Read Core first. Each module states what is required for {VERSION}, what is planned for later versions, and what is still open.</p>
   <div class="mods">{cards}</div>
+  <h2 id="background">Background</h2>
+  <ul class="schemas">{background_rows}</ul>
   <h2 id="bindings">Bindings</h2>
   <p>Bindings describe how ORP data and actions appear in other protocols (<a href="listings/#s11">Listings 11</a>). They map; they do not add meaning.</p>
   <ul class="schemas">{binding_rows}</ul>

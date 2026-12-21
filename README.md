@@ -15,6 +15,8 @@ Draft v0.1, published for public review. Website: **[objectrecordprotocol.org](h
 | **Businesses** | Business profiles, credentials, and how far each claim was checked | [spec/businesses.md](spec/businesses.md) |
 | **Bindings** | How ORP listings and actions appear in MCP, [Poppy](https://personalagentprotocol.org/), UCP and ACP | [mcp](spec/bindings/mcp.md), [poppy](spec/bindings/poppy.md), [ucp](spec/bindings/ucp.md), [acp](spec/bindings/acp.md) |
 
+Why ORP exists, and the ideas behind it: [docs/manifesto.md](docs/manifesto.md).
+
 Read Core first. Each section is marked **[v0.1]** (being tested in implementations), **[v0.2]** or later (written down so that v0.1 does not close it off) or **[open]** (not settled; each document ends with its open questions).
 
 ## Schemas and examples
